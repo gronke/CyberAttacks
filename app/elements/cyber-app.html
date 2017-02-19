@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="import" href="./device/device.html">
+  <link rel="import" href="./company/company.html">
+</head>
+<body>
+  <dom-module id="cyber-app">
+  <template>
+    
+    <span>[[device.name]]</span>
+
+  </template>
+  <script>
+    
+    Polymer({
+      is: 'cyber-app',
+      properties: {
+        device: {
+          type: Object,
+          value: {
+            name: 'My Device'
+          }
+        },
+        company: {
+          type: Object,
+          value: {
+          }
+        }
+      }
+    })
+
+  </script>
+</body>
+</html>
