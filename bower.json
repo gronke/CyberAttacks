@@ -1,0 +1,24 @@
+{
+  "name": "cyber-attacks",
+  "description": "Internet of Things Game",
+  "main": "index.js",
+  "authors": [
+    "Stefan Grönke <stefan@gronke.net>",
+    "Alex Freiheit <discordian@posteo.de>"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "cyber",
+    "security",
+    "IoT"
+  ],
+  "homepage": "",
+  "private": true,
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "test",
+    "tests"
+  ]
+}
