@@ -15,5 +15,18 @@
     "security",
     "IoT"
   ],
-  "author": "Stefan Grönke <stefan@gronke.net>"
+  "author": "Stefan Grönke <stefan@gronke.net>",
+  "dependencies": {
+    "gulp": "^3.9.1",
+    "gulp-connect": "^5.0.0",
+    "gulp-livereload": "^3.8.1",
+    "gulp-plumber": "^1.1.0",
+    "gulp-sass": "^3.1.0",
+    "gulp-sourcemaps": "^2.4.1",
+    "gulp-watch": "^4.3.11",
+    "merge-stream": "^1.0.1",
+    "node-sass": "^4.5.0",
+    "rmdir": "^1.2.0",
+    "run-sequence": "^1.2.2"
+  }
 }
