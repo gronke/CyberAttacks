@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <dom-module id="cyber-company-panel">
+    <template>
+      <div>
+        Your Account Balance is <span>[[company.accountBalance]]</span>
+      </div>
+
+    </template>
+    <script>
+      
+      Polymer({
+        is: 'cyber-company-panel',
+        properties: {
+          company: {
+            type: Object,
+            notify: true
+          }
+        }
+      });
+
+    </script>
+  </dom-module>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="import" href="../../../bower_components/iron-ajax/iron-ajax.html">
+</head>
+<body>
+  <dom-module id="cyber-device-possible-features">
+    <template>
+      <iron-ajax auto url="/data/possible-features.json" last-response="{{list}}">
+    </template>
+    <script>
+      
+      Polymer({
+        is: 'cyber-device-possible-features',
+        properties: {
+          list: {
+            type: Object,
+            notify: true
+          }
+        }
+      });
+
+    </script>
+  </dom-module>
+</body>
+</html>

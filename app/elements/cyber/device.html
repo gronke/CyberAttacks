@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <dom-module id="cyber-device">
+    <template>
+      <content></content>
+    </template>
+    <script>
+      
+      Polymer({
+        is: 'cyber-device',
+        properties: {
+          name: String,
+          productFeatures: {
+            type: Array,
+            notify: true
+          },
+          securityFeatures: Array,
+
+          totalRevenue: {
+            type: Number,
+            notify: true
+          }
+        },
+        observers: [
+          '_updateTotalRevenue(productFeatures)'
+        ],
+        _updateTotalRevenue: function() {
+          let totalRevenue = this.productFeatures.map((feature) => {
+            return feature.revenue || 0;
+          })
+          .reduce((curr, next) => (curr + next))
+          this.set('totalRevenue', totalRevenue);
+        },
+        ready: function() {
+          this._updateTotalRevenue()
+        }
+      });
+
+    </script>
+  </dom-module>
+</body>
+</html>

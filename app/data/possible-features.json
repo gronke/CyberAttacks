@@ -1,0 +1,20 @@
+[{
+  "name": "Wifi",
+  "cost": 8,
+  "revenue": 3
+},{
+  "name": "Screen",
+  "cost": 10,
+  "revenue": 0
+},{
+  "name": "Touch Screen",
+  "cost": 15,
+  "revenue": 2,
+  "dependencies": [
+    "Screen"
+  ]
+},{
+  "name": "Bluetooth",
+  "cost": 8,
+  "revenue": 3
+}]

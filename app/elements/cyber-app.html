@@ -1,14 +1,63 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="import" href="./device/device.html">
-  <link rel="import" href="./company/company.html">
+  <link rel="import" href="./cyber/device.html">
+  <link rel="import" href="./cyber/device/panel.html">
+  <link rel="import" href="./cyber/company.html">
+  <link rel="import" href="./cyber/company/panel.html">
+  <link rel="import" href="../../../bower_components/iron-ajax/iron-ajax.html">
 </head>
 <body>
   <dom-module id="cyber-app">
   <template>
+
+    <iron-ajax auto
+      url="/data/possible-features.json"
+      last-response="{{possibleFeatures}}"></iron-ajax>
+
+    <cyber-company
+      name="{{company.name}}"
+      account-balance="{{company.accountBalance}}">
+    </cyber-company>
     
-    <span>[[device.name]]</span>
+    <div class="container-fluid">
+
+      <div class="row">
+        <div class="col-xs-6">
+          <cyber-device
+            name="{{device.name}}" 
+            product-features="{{device.productFeatures}}"
+            security-features="{{device.securityFeatures}}">
+
+            <h2>Additional Features</h2>
+            <div class="row">
+              <div class="col-xs-9">
+                <select id="select-additional-device-feature">
+                  <template is="dom-repeat" items="[[possibleFeatures]]">
+                    <option value="[[item.name]]">
+                      <span>[[item.name]]</span>
+                      (Cost <span>[[item.revenue]]</span>)
+                    </option>
+                  </template>
+                </select>
+              </div>
+              <div class="col-xs-3">
+                <button on-click="addSelectedDeviceFeature">Add Feature</button>
+              </div>
+            </div>
+
+
+            <h2>Your Device</h2>
+            <cyber-device-panel></cyber-device-panel>
+
+          </cyber-device>
+        </div>
+        <div class="col-xs-6">
+          <h2>Your Company</h2>
+          <cyber-company-panel company="{{company}}"></cyber-company-panel>
+        </div>
+      </div>
+    </div>
 
   </template>
   <script>
@@ -18,15 +67,48 @@
       properties: {
         device: {
           type: Object,
+          notify: true,
           value: {
-            name: 'My Device'
+            name: 'My Device',
+            productFeatures: [{
+              "name": "Wifi",
+              "cost": 8,
+              "revenue": 3
+            }, {
+              "name": "Bluetooth",
+              "cost": 7,
+              "revenue": 4
+            }]
           }
         },
         company: {
           type: Object,
+          notify: true,
           value: {
+            name: 'My Company',
+            accountBalance: 200
           }
+        },
+        possibleFeatures: {
+          type: Object,
+          notify: true
         }
+      },
+
+      listeners: ['_onProductFeaturesChanged(device.productFeatures)'],
+
+      _onProductFeaturesChanged: function() {
+        console.log('change', arguments);
+      },
+
+      addSelectedDeviceFeature: function() {
+        let selectedOption = this.$['select-additional-device-feature'].value;
+
+        let feature = this.possibleFeatures
+          .filter((feature) => feature.name === selectedOption)[0];
+
+        this.push('device.productFeatures', feature);
+        //this.set('device.productFeatures', this.device.productFeatures);
       }
     })
 

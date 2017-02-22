@@ -26,12 +26,21 @@ gulp.task('connect', function() {
 });
 
 gulp.task('watch', function () {
+
+  gulp.watch([
+    path.join(config.app, '/*.html'),
+    path.join(config.app, '/elements/*.html'),
+    path.join(config.app, '/elements/**/*.html'),
+    path.join(config.app, '/images/**.{svg,png,jpg}')
+  ], ['html']);
+
   gulp.watch([
     path.join(config.app, '/styles/*.scss'),
     path.join(config.app, '/styles/**/*.scss'),
     path.join(config.app, '/styles/**/**/*.scss'),
     path.join(config.app, '/styles/**/**/**/*.scss')
-  ], ['styles', 'manifest:dev']);
+  ], ['styles']);
+
 });
 
 gulp.task('styles', function() {
@@ -55,4 +64,13 @@ gulp.task('styles', function() {
   .pipe(plugins.connect.reload());
 });
 
-gulp.task('default', ['connect', 'watch']);
+gulp.task('html', function() {
+  gulp.src(path.join(config.app, '**.html'))
+  .pipe(plugins.connect.reload());
+});
+
+gulp.task('warmup', [
+  'styles'
+]);
+
+gulp.task('default', ['connect', 'warmup', 'watch']);
