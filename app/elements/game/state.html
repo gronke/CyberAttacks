@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="import" href="./phases/develop.html" />
+</head>
+<body>
+  <dom-module id="game-state">
+    <script>
+      
+      let orderedGamePhases = [
+        'revenue',
+        'events',
+        'develop'
+      ];
+
+      Polymer({
+        is: 'game-state',
+        properties: {
+
+          activePhase: {
+            type: String,
+            value: 'develop'
+          }
+
+        },
+
+        nextPhase: function() {
+          let nextPhaseIndex = orderedGamePhases.indexOf(actiePhase) + 1;
+          let nextPhase = orderedGamePhases[nextPhaseIndex / (orderedGamePhases.length - 1)];
+          this.set('activePhase', nextPhase);
+        }
+
+
+      });
+
+    </script>
+  </dom-module>
+</body>
+</html>

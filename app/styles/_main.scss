@@ -1,0 +1,314 @@
+@import "colors";
+
+html, body {
+  font-family: Helvetica;
+  font-size: 15px;
+  background: #eee;
+  -webkit-font-smoothing: antialiased;
+  background: $backgroundColor;
+  margin: 0;
+}
+
+.no-padding {
+  padding: 0 !important;
+}
+
+ui-controls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: $primaryColor;
+  padding: 12px;
+  box-shadow: 0 2px 3px #888;
+  z-index: 100;
+
+  .row > *,
+  #logo #title {
+    position: relative;
+    height: 100%;
+    vertical-align: middle;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    
+    color: white;
+    white-space: nowrap;
+  }
+
+  #logo {
+
+    clear: both;
+    height: 40px;
+
+    object, img {
+      width: 40px;
+      height: 40px;
+      float: left;
+      vertical-align: middle;
+      padding-right: 12px;
+    }
+
+    #title {
+      font-weight: bold;
+      text-align: left;
+    }
+
+  }
+
+}
+
+ui-enhancements {
+  position: relative;
+  margin-top: 64px;
+  overflow: hidden;
+  display: block;
+
+  ul#tabs, #tabs > li {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul#tabs li {
+    padding: 1em;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: inset 2px -1px 5px #AAA;
+  }
+
+  ul#tabs li:first-child {
+    border-left: none;
+  }
+
+  #tabs *[selected] {
+    background: white;
+    border-top: 5px white;
+    box-shadow: none;
+    color: $contrastColor;
+    font-weight: bold;
+  }
+
+  #content {
+    background: white;
+    padding: 0.5em 0;
+
+    box-shadow: 0px 3px 5px #888;
+  }
+
+  ui-enhancements-device-features {
+
+    display: block;
+    margin-top: 10px;
+
+    .shop-list {
+      position: relative;
+
+      ul {
+        position: absolute;
+        width: 100%;
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        z-index: 20;
+
+        & > li {
+          margin: 0 -1px 0 0;
+          border: 1px solid $backgroundColor;
+          border-bottom: none;
+          border-collapse: collapse;
+          padding: 12px;
+          text-align: center;
+          cursor: pointer;
+          display: block;
+          overflow: hidden;
+          position: relative;
+
+          &[selected] {
+            border-right: 1px solid white;
+            color: $contrastColor;
+            
+            .name {
+              font-weight: bold;
+              z-index: 100;
+            }
+
+            .progress {
+              position: absolute;
+              background: lightgreen;
+              margin: 5px;
+              bottom: 0;
+              height: 2px;
+              left: 0;
+              right: 75%;
+              pointer-events: none;
+              transition: all 2s;
+              z-index: -1;
+            }
+
+            &:hover .progress {
+              right: 25%;
+            }
+
+          }
+        }
+
+        &:last-child {
+          border-bottom: 1px solid $backgroundColor;
+        }
+      }
+
+    }
+
+    .item-details {
+      border: 1px solid $backgroundColor;
+      padding: 12px;
+      border-collapse: collapse;
+      z-index: 10;
+
+      h3 {
+        padding: 0;
+        margin: 0;
+      }
+
+      table.info-table {
+
+        tr {
+          margin-bottom: 10px;
+
+        }
+
+        tbody:nth-child(n + 2) tr:first-child {
+
+          & > th,
+          & > td {
+            padding-top: 12px;
+          }
+
+        }
+      }
+    }
+  }
+
+}
+
+ui-dashboard {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: white;
+
+  table.feature-table {
+
+    border-spacing: 0;
+    border-collapse: separate;
+
+    th, td {
+      margin: 0;
+    }
+    th {
+      text-align: left;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+
+    // td:first-child {
+    //   padding-left: 0;
+    // }
+
+    tr:nth-child(2n+3) {
+      background: $backgroundColor;
+    }
+  }
+}
+
+ui-events {
+
+}
+
+
+app-toolbar {
+  background-color: $primaryColor;
+  color: #fff;
+  font-size: 15px !important;
+}
+
+paper-icon-button {
+  --paper-icon-button-ink-color: white;
+}
+
+paper-icon-button + [main-title] {
+  margin-left: 24px;
+}
+
+// paper-progress {
+//   display: block;
+//   width: 100%;
+//   --paper-progress-active-color: rgba(255, 255, 255, 0.5);
+//   --paper-progress-container-color: transparent;
+// }
+
+app-header {
+  @apply(--layout-fixed-top);
+  color: #fff;
+  --app-header-background-rear-layer: {
+    background-color: #ef6c00;
+  };
+
+  paper-button {
+    padding: 0.4em 0.57em !important;
+  }
+}
+
+app-drawer {
+  --app-drawer-scrim-background: rgba(0, 0, 100, 0.8);
+  --app-drawer-content-container: {
+    background-color: #B0BEC5;
+  }
+}
+
+sample-content {
+  padding-top: 64px;
+}
+
+paper-tab:focus .tab-content {
+  font-weight: normal !important;
+}
+
+device-enhancement-panel {
+  paper-tab.iron-selected {
+    background: $contrastColor;
+  }
+
+  tab-content {
+    background: $contrastColor;
+    
+
+    paper-vert-tabs {
+
+      paper-tab {
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        .tab-content {
+          padding: 12px;
+        }
+      }
+
+      paper-tab.iron-selected {
+        background: $backgroundColor;
+      }
+    }
+
+    #form {
+      background: $backgroundColor;
+      padding: 12px;
+    }
+  }
+}

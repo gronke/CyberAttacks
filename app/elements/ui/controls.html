@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="import" href="./enhancements/device-features.html">
+<link rel="import" href="./enhancements/device-security.html">
+<link rel="import" href="./enhancements/company-infrastructure.html">
+<link rel="import" href="./enhancements/company-security.html">
+
+ <link rel="import" href="../../bower_components/paper-button/paper-button.html">
+</head>
+<body>
+
+  <dom-module id="ui-controls">
+
+    <template>
+
+      <div class="row" id="bar">
+        <div class="col-xs-3">
+          <div id="logo">
+            <img src="../../images/cyber-attacks-logo.png">
+            <span id="title">Cyber Attacks</span>
+          </div>
+        </div>
+        <div class="col-xs-3">Cash Balance: <span><b>$1.632.231</b> <small>+$741</small></span></div>
+        <div class="col-xs-3">Round: <b>3</b></div>
+        <div class="col-xs-3">
+          <paper-button raised class="primary">Next Round</paper-button>
+        </div>
+      </div>
+
+    </template>
+
+    <script>
+      
+      Polymer({
+
+        is: 'ui-controls',
+
+        properties: {
+
+          possibleFeatures: Object,
+          device: Object,
+
+          selectedTab: {
+            type: String,
+            value: 'Device Features'
+          }
+
+        },
+
+        _isTabSelected: function(name) {
+          console.log(name, this.selectedTab)
+          return (this.selectedTab === name);
+        },
+
+        _onTabClick: function(e) {
+          this.set('selectedTab', e.srcElement.innerText);
+        }
+
+      });
+
+    </script>
+
+  </dom-module>
+
+</body>
+</html>

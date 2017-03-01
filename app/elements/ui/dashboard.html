@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+</head>
+<body>
+  <dom-module id="ui-dashboard">
+    <template>
+      <h1>My Device</h1>
+
+      <table class="feature-table">
+        <tr>
+          <th>Feature</th>
+          <th>Revenue</th>
+        </tr>
+        <template is="dom-repeat" items="[[device.features]]">
+          <tr>
+            <td>[[item.name]]</td>
+            <td>$ <span>[[item.revenue]]</span></td>
+          </tr>
+        </template>
+
+      </table>
+    </template>
+
+    <script>
+      
+      Polymer({
+        is: 'ui-dashboard',
+
+        properties: {
+          device: {
+            type: Object,
+            notify: true
+          }
+        }
+
+      })
+
+    </script>
+  </dom-module>
+</body>
+</html>

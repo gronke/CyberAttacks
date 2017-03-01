@@ -18,6 +18,7 @@ var config = {
 
 gulp.task('connect', function() {
   plugins.connect.server({
+    host: '0.0.0.0',
     root: [config.tmp, config.app],
     port: process.env.CONNECT_PORT || 9000,
     livereload: true,

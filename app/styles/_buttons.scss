@@ -1,0 +1,19 @@
+@import "colors";
+
+paper-button {
+  text-transform: none !important;
+
+  iron-icon:nth-child(n+1) {
+    margin-left: 3px;
+  }
+}
+
+/* Primary Button */
+
+paper-button.primary {
+  background-color: $contrastColor;
+  color: white;
+}
+paper-button.primary[active] {
+  background-color: darker($contrastColor);
+}
