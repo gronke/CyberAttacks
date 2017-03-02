@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <dom-module id="cyber-device-panel">
+    <template>
+      <div>
+        Your product is <b>[[device.name]]</b>
+      </div>
+
+      <h3>Device Features</h3>
+      <table>
+        <template is="dom-repeat" items="[[device.productFeatures]]">
+          <tr>
+            <td>[[item.name]]</td>
+            <td>[[item.revenue]]</td>
+          </tr>
+        </template>
+        <tr>
+          <th>Total</th>
+          <td>[[getTotalRevenue()]]</td>
+        </tr>
+      </table>
+    </template>
+    <script>
+      
+      Polymer({
+        is: 'cyber-device-panel',
+        properties: {
+          device: {
+            type: Object,
+            value: function() {
+              return this.parentElement;
+            }
+          }
+        },
+        _getDevice: function() {
+          return this.parentElement;
+        }
+      });
+
+    </script>
+  </dom-module>
+</body>
+</html>

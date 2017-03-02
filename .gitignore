@@ -1,5 +1,0 @@
-node_modules/
-app/bower_components/
-.env
-.tmp
-dist/
