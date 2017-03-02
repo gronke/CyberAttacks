@@ -32,14 +32,8 @@
                 <tbody>
                   <tr>
                     <th><iron-icon icon="editor:attach-money"></iron-icon></th>
-                    <td>[[selectedFeature.cost]]</td>
+                    <td>$<span>[[selectedFeature.cost]]</span></td>
                   </tr>
-                  <template is="dom-if" if="[[selectedFeature.recurringCost]]">
-                    <tr>
-                      <th><iron-icon icon="av:av-timer"></iron-icon></th>
-                      <td>[[selectedFeature.recurringCost]]</td>
-                    </tr>
-                  </template>
                   <template is="dom-if" if="[[selectedFeature.roundsToActivate]]">
                     <tr>
                       <th><iron-icon icon="av:av-timer"></iron-icon></th>
@@ -49,15 +43,27 @@
                       </td>
                     </tr>
                   </template>
+                  <template is="dom-if" if="[[selectedFeature.revenue]]">
+                    <tr>
+                      <th><iron-icon icon="editor:show-chart"></iron-icon></th>
+                      <td>
+                        $<span>[[selectedFeature.revenue]]</span>
+                        per round
+                      </td>
+                    </tr>
+                  </template>
                 </tbody>
               </table>
 
-              <p>
+              <form>
                 <paper-button raised 
                   class="primary"
                   on-click="addFeatureToDevice"
                   disabled$="[[!hasCompanySufficientFunds(selectedFeature.cost, company.accountBalance)]]">Add to Device</paper-button>
-              </p>
+                <template is="dom-if" if="[[!hasCompanySufficientFunds(selectedFeature.cost, company.accountBalance)]]">
+                  <div class="error-message">Insufficient Funds</div>
+                </template>
+              </form>
             </template>
           </div>
         </div>

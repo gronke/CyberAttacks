@@ -210,6 +210,28 @@ ui-enhancements {
 
         }
       }
+
+
+      form {
+        
+        padding-top: 15px;
+        clear: both;
+       
+        paper-button {
+          float: left;
+        }
+
+        .error-message {
+          margin-top: 11px;
+          margin-left: 8px;
+          font-style: italic;
+          font-size: 0.75em;
+          color: grey;
+        }
+      }
+
+      
+
     }
   }
 

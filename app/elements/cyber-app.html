@@ -16,19 +16,12 @@
   <link rel="import" href="ui/enhancements.html">
   <link rel="import" href="ui/dashboard.html">
   <link rel="import" href="ui/events.html">
-
-  <link rel="import" href="game/state.html">
 </head>
 <body>
   <dom-module id="cyber-app">
   <template>
 
     <div id="data">
-
-      <game-state
-        device="{{device}}"
-        company="{{company}}"
-        game-state="{{gameState}}"></game-state>
 
       <iron-ajax auto
         url="../data/possible-device-features.json"
@@ -51,8 +44,10 @@
     <div id="ui">
 
       <ui-controls
-        device="{{device}}"
-        company="{{company}}">
+        device="[[device]]"
+        company="[[company]]"
+        total-revenue="[[totalRevenue]]"
+        round="[[round]]">
       </ui-controls>
 
       <div class="container">
@@ -93,11 +88,15 @@
       is: 'cyber-app',
       properties: {
 
-        gameState: {
-          type: Object,
-          value: 0
+        round: {
+          type: Number,
+          value: 0,
+          notify: true
         },
-
+        totalRevenue: {
+          type: Number,
+          notify: true
+        },
         device: {
           type: Object,
           notify: true,
@@ -120,7 +119,7 @@
           notify: true,
           value: {
             name: 'My Company',
-            accountBalance: 51000
+            accountBalance: 100000
           }
         },
         possibleDeviceFeatures: {
@@ -141,10 +140,37 @@
         }
       },
 
-      listeners: ['_onProductFeaturesChanged(device.productFeatures)'],
+      observers: [
+        '_onUpdateDeviceFeatures(device.features.*)'
+      ],
 
-      _onProductFeaturesChanged: function() {
-        console.log('change', arguments);
+      listeners: {
+        'nextround': 'nextRound'
+      },
+
+      nextRound: function() {
+
+        this.set('round', this.round+1);
+
+        // Phase 1: Revenue
+        this.set('company.accountBalance', this.company.accountBalance + this.totalRevenue); 
+
+        // Phase 2: Events
+        console.log('Nothing Happened');
+
+        // Phase 3: Buy
+
+
+      },
+
+      _onUpdateDeviceFeatures: function() {
+        var totalRevenue = 0;
+        if(this.device && this.device.features && this.device.features.length) {
+          totalRevenue = this.device.features
+            .map((feature) => feature.revenue)
+            .reduce((curr, next) => next + curr);
+        }
+        this.set('totalRevenue', totalRevenue);
       },
 
       // addSelectedDeviceFeature: function() {

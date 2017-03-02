@@ -28,9 +28,9 @@
             <small>+$<span>[[totalRevenue]]</span></small>
           </span>
         </div>
-        <div class="col-xs-3">Round: <b>3</b></div>
+        <div class="col-xs-3">Round: <b>[[round]]</b></div>
         <div class="col-xs-3">
-          <paper-button raised class="primary">Next Round</paper-button>
+          <paper-button raised class="primary" on-click="onClickNextRoundButton">Next Round</paper-button>
         </div>
       </div>
 
@@ -54,34 +54,14 @@
             notify: true
           },
 
-          selectedTab: {
-            type: String,
-            value: 'Device Features'
+          round: {
+            type: Number
           }
 
         },
 
-        observers: [
-          '_onUpdateDeviceFeatures(device.features.*)'
-        ],
-
-        _onUpdateDeviceFeatures: function() {
-          var totalRevenue = 0;
-          if(this.device && this.device.features && this.device.features.length) {
-            totalRevenue = this.device.features
-              .map((feature) => feature.revenue)
-              .reduce((curr, next) => next + curr);
-          }
-          this.set('totalRevenue', totalRevenue);
-        },
-
-        _isTabSelected: function(name) {
-          console.log(name, this.selectedTab)
-          return (this.selectedTab === name);
-        },
-
-        _onTabClick: function(e) {
-          this.set('selectedTab', e.srcElement.innerText);
+        onClickNextRoundButton: function() {
+          this.fire('nextround');
         }
 
       });
