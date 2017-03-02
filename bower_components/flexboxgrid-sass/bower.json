@@ -2,6 +2,7 @@
   "name": "flexboxgrid-sass",
   "version": "8.0.0",
   "homepage": "https://github.com/tduarte/flexboxgrid-sass",
+  "homepage": "https://github.com/hugeinc/flexboxgrid-sass",
   "authors": [
     "@dam"
   ],
@@ -23,6 +24,6 @@
     "demo/"
   ],
   "dependencies": {
-    "sass-flex-mixin": "~1.0.1"
+    "sass-flex-mixin": "~1.0.3"
   }
 }

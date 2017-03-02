@@ -11,7 +11,7 @@
 
       <template is="dom-if" if="{{availableFeatures.length}}">
         <div class="row">
-          <div class="col-xs-3 no-padding">
+          <div class="col-xs-3 col-md-6 no-padding">
             <div class="shop-list">
               <ul>
                 <template is="dom-repeat" items="[[availableFeatures]]">
@@ -24,7 +24,7 @@
               </ul>
             </div>
           </div>
-          <div class="col-xs-9 item-details">
+          <div class="col-xs-9 col-md-6 item-details">
             <template is="dom-if" if="selectedFeature">
               <h3>[[selectedFeature.name]]</h3>
               <p>[[selectedFeature.description]]</p>
@@ -32,28 +32,38 @@
                 <tbody>
                   <tr>
                     <th><iron-icon icon="editor:attach-money"></iron-icon></th>
-                    <td>once</td>
-                    <td>recurring</td>
+                    <td>$<span>[[selectedFeature.cost]]</span></td>
                   </tr>
-                  <tr>
-                    <th>&nbsp;</th>
-                    <td>15</td>
-                    <td>1</td>
-                  </tr>
-                </tbody>
-                <tbody>
-                  <tr>
-                    <th><iron-icon icon="av:av-timer"></iron-icon></th>
-                    <td colspan="2">3 rounds</td>
-                  </tr>
+                  <template is="dom-if" if="[[selectedFeature.roundsToActivate]]">
+                    <tr>
+                      <th><iron-icon icon="av:av-timer"></iron-icon></th>
+                      <td>
+                        <span>[[selectedFeature.roundsToActivate]]</span>
+                        rounds
+                      </td>
+                    </tr>
+                  </template>
+                  <template is="dom-if" if="[[selectedFeature.revenue]]">
+                    <tr>
+                      <th><iron-icon icon="editor:show-chart"></iron-icon></th>
+                      <td>
+                        $<span>[[selectedFeature.revenue]]</span>
+                        per round
+                      </td>
+                    </tr>
+                  </template>
                 </tbody>
               </table>
 
-              <p>
+              <form>
                 <paper-button raised 
                   class="primary"
-                  on-click="addFeatureToDevice">Add to Device</paper-button>
-              </p>
+                  on-click="addFeatureToDevice"
+                  disabled$="[[!hasCompanySufficientFunds(selectedFeature.cost, company.accountBalance)]]">Add to Device</paper-button>
+                <template is="dom-if" if="[[!hasCompanySufficientFunds(selectedFeature.cost, company.accountBalance)]]">
+                  <div class="error-message">Insufficient Funds</div>
+                </template>
+              </form>
             </template>
           </div>
         </div>
@@ -88,6 +98,11 @@
           },
 
           device: {
+            type: Object,
+            notify: true
+          },
+
+          company: {
             type: Object,
             notify: true
           },
@@ -167,12 +182,23 @@
         },
 
         addFeatureToDevice: function(e) {
-          this.push('device.features', this.selectedFeature);          
+          
+          if(this.company.accountBalance < this.selectedFeature.cost) {
+            throw new Error('Insufficient Funds');
+          }
+
+          this.set('company.accountBalance', this.company.accountBalance - this.selectedFeature.cost);
+          this.push('device.features', this.selectedFeature);
           this._onUpdateDeviceFeatures();
+
         },
 
         isTabSelected: function(name) {
           return (this.selectedTab === name);
+        },
+
+        hasCompanySufficientFunds: function() {
+          return (this.company && this.company.accountBalance && (this.company.accountBalance >= this.selectedFeature.cost));
         },
 
         _getCurrentFeatures: function() {

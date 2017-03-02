@@ -21,10 +21,16 @@
             <span id="title">Cyber Attacks</span>
           </div>
         </div>
-        <div class="col-xs-3">Cash Balance: <span><b>$1.632.231</b> <small>+$741</small></span></div>
-        <div class="col-xs-3">Round: <b>3</b></div>
         <div class="col-xs-3">
-          <paper-button raised class="primary">Next Round</paper-button>
+          Cash Balance:
+          <span>
+            <b>$<span>[[company.accountBalance]]</span></b>
+            <small>+$<span>[[totalRevenue]]</span></small>
+          </span>
+        </div>
+        <div class="col-xs-3">Round: <b>[[round]]</b></div>
+        <div class="col-xs-3">
+          <paper-button raised class="primary" on-click="onClickNextRoundButton">Next Round</paper-button>
         </div>
       </div>
 
@@ -38,23 +44,24 @@
 
         properties: {
 
-          possibleFeatures: Object,
-          device: Object,
+          company: {
+            type: Object,
+            notify: true
+          },
 
-          selectedTab: {
-            type: String,
-            value: 'Device Features'
+          device: {
+            type: Object,
+            notify: true
+          },
+
+          round: {
+            type: Number
           }
 
         },
 
-        _isTabSelected: function(name) {
-          console.log(name, this.selectedTab)
-          return (this.selectedTab === name);
-        },
-
-        _onTabClick: function(e) {
-          this.set('selectedTab', e.srcElement.innerText);
+        onClickNextRoundButton: function() {
+          this.fire('nextround');
         }
 
       });

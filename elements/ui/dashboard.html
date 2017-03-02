@@ -6,21 +6,45 @@
 <body>
   <dom-module id="ui-dashboard">
     <template>
-      <h1>My Device</h1>
+      <div class="row">
+        <div class="col-xs-12">
+          <h1>My Device</h1>
 
-      <table class="feature-table">
-        <tr>
-          <th>Feature</th>
-          <th>Revenue</th>
-        </tr>
-        <template is="dom-repeat" items="[[device.features]]">
-          <tr>
-            <td>[[item.name]]</td>
-            <td>$ <span>[[item.revenue]]</span></td>
-          </tr>
-        </template>
+          <div class="row">
+            <div class="col-xs-6 col-md-12">
+              <h2>Device Features</h2>
+              <table class="feature-table">
+                <tr>
+                  <th>Feature</th>
+                  <th>Revenue</th>
+                </tr>
+                <template is="dom-repeat" items="[[device.features]]">
+                  <tr>
+                    <td>[[item.name]]</td>
+                    <td>$ <span>[[item.revenue]]</span></td>
+                  </tr>
+                </template>
+              </table>
+            </div>
 
-      </table>
+            <div class="col-xs-6 col-md-12">
+              <h2>Device Security</h2>
+              <table class="feature-table">
+                <tr>
+                  <th>Feature</th>
+                  <th>Revenue</th>
+                </tr>
+                <template is="dom-repeat" items="[[device.security]]">
+                  <tr>
+                    <td>[[item.name]]</td>
+                    <td>$ <span>[[item.revenue]]</span></td>
+                  </tr>
+                </template>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <script>
