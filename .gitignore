@@ -1,4 +1,6 @@
 node_modules/
 app/bower_components/
 .env
-.tmp
+.tmp/
+dist/
+.publish/
