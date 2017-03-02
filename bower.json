@@ -23,7 +23,7 @@
   ],
   "dependencies": {
     "polymer": "^1.8.0",
-    "flexboxgrid-sass": "https://github.com/gronke/flexboxgrid-sass.git#^8.0.0",
+    "flexboxgrid-sass": "https://github.com/gronke/flexboxgrid-sass.git#master",
     "sass-flex-mixin": "^1.0.3",
     "iron-ajax": "PolymerElements/iron-ajax#^1.4.3",
     "app-layout": "PolymerElements/app-layout#^0.10.7",
