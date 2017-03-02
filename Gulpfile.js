@@ -26,6 +26,25 @@ gulp.task('connect', function() {
   });
 });
 
+gulp.task('clean:tmp', function () {
+  return gulp.src(config.tmp, {
+      read: false
+    })
+    .pipe(plugins.clean());
+});
+
+gulp.task('clean:dist', function () {
+  return gulp.src(config.dist, {
+      read: false
+    })
+    .pipe(plugins.clean());
+});
+
+gulp.task('deploy', ['build'], function() {
+  return gulp.src(path.join(config.dist, '{,/**}/*'))
+    .pipe(plugins.ghPages());
+})
+
 gulp.task('watch', function () {
 
   gulp.watch([
@@ -70,8 +89,59 @@ gulp.task('html', function() {
   .pipe(plugins.connect.reload());
 });
 
+gulp.task('copy:temp', function () {
+  return gulp.src(config.tmp + '/{,/**}/*')
+    .pipe(plugins.copy(config.dist, {
+      prefix: 2
+    }));
+});
+
+gulp.task('copy:bower', function () {
+  return gulp.src([
+      'polymer/polymer.html',
+      'polymer/polymer-mini.html',
+      'polymer/polymer-micro.html',
+      'iron-ajax/*.html',
+      'iron-flex-layout/iron-flex-layout.html',
+      'iron-icons/*.html',
+      'iron-icon/iron-icon.html',
+      'iron-meta/iron-meta.html',
+      'paper-button/paper-button.html',
+      'paper-riple/paper-riple.html',
+      'paper-behaviours/*.html',
+      'paper-a11y-keys-behavior/*.html',
+      'paper-styles/*.html',
+      'promise-polyfill/*.{html,js}',
+      'flexboxgrid-sass/dist/flexboxgrid.css'
+    ].map((file) => path.join(config.app, 'bower_components', file)))
+    .pipe(plugins.debug())
+    .pipe(plugins.copy(config.dist, {
+      prefix: 1
+    }));
+});
+
+gulp.task('copy:assets', function () {
+  return gulp.src([
+      config.app + '{,/**}/*.{html,css,svg,png,ico,json}'
+    ])
+    .pipe(plugins.copy(config.dist, {
+      prefix: 1
+    }));
+});
+
 gulp.task('warmup', [
   'styles'
 ]);
+
+gulp.task('build', function() {
+  return plugins.runSequence(
+    'clean:tmp',
+    'clean:dist',
+    'styles',
+    'copy:temp',
+    'copy:bower',
+    'copy:assets'
+  );
+});
 
 gulp.task('default', ['connect', 'warmup', 'watch']);
