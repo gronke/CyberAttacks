@@ -27,7 +27,8 @@
 
       <game-state
         device="{{device}}"
-        company="{{company}}"></game-state>
+        company="{{company}}"
+        game-state="{{gameState}}"></game-state>
 
       <iron-ajax auto
         url="../data/possible-device-features.json"
@@ -44,10 +45,15 @@
         url="/data/possible-company-security.json"
         last-response="{{possibleCompanySecurity}}"></iron-ajax>
        -->
+
     </div>
 
     <div id="ui">
-      <ui-controls></ui-controls>
+
+      <ui-controls
+        device="{{device}}"
+        company="{{company}}">
+      </ui-controls>
 
       <div class="container">
         <div class="row">
@@ -57,6 +63,7 @@
               <template is="dom-if" if="possibleDeviceFeatures">
                 <ui-enhancements
                   device="{{device}}"
+                  company="{{company}}"
                   possible-device-features="{{possibleDeviceFeatures}}">
                 </ui-enhancements>
               </template>
@@ -66,7 +73,8 @@
           <div class="col-md-3 col-xs-12">
             <div class="row">
               <ui-dashboard
-                device="{{device}}">
+                device="{{device}}"
+                company="{{company}}">
               </ui-dashboard>
             </div>
           </div>
@@ -75,72 +83,8 @@
       </div>
 
       <ui-events></ui-events>
+
     </div>
-
-    <!--  <cyber-device data="{{device}}">
-
-    <app-drawer-layout>
-
-      <app-drawer>
-        <app-toolbar>Cyber Attacks</app-toolbar>
-      </app-drawer>
-
-      <app-header-layout>
-
-          <app-header reveals effects="waterfall">
-            <app-toolbar>
-              <paper-icon-button icon="menu" drawer-toggle></paper-icon-button>
-              <div main-title>Your Device</div>
-              <div options>
-                <paper-icon-button raised class="primary" icon="plus">Add Feature</paper-icon-button>
-              </div>
-            </app-toolbar>
-          </app-header>
-
-
-          <div id="main">
-            <cyber-device-panel device="{{device}}"></cyber-device-panel>
-          </div>
-          
-
-        </app-header-layout>
-
-    </app-drawer-layout>
-
-    <cyber-company
-      name="{{company.name}}"
-      account-balance="{{company.accountBalance}}">
-    </cyber-company>
-    
-    <div class="container-fluid" style="display: none">
-
-      <div class="row">
-        <div class="col-xs-6">
-
-            <h2>Additional Features</h2>
-            <div class="row">
-              <div class="col-xs-9">
-                <select id="select-additional-device-feature">
-                  <template is="dom-repeat" items="[[possibleDeviceFeatures]]">
-                    <option value="[[item.name]]">
-                      <span>[[item.name]]</span>
-                      (Cost <span>[[item.revenue]]</span>)
-                    </option>
-                  </template>
-                </select>
-              </div>
-              <div class="col-xs-3">
-                <paper-fab role="button" label="test" icon="favorite"></paper-fab>
-              </div>
-            </div>
-
-        </div>
-        <div class="col-xs-6">
-          <h2>Your Company</h2>
-          <cyber-company-panel company="{{company}}"></cyber-company-panel>
-        </div>
-      </div>
-    </div> -->
 
   </template>
   <script>
@@ -148,6 +92,12 @@
     Polymer({
       is: 'cyber-app',
       properties: {
+
+        gameState: {
+          type: Object,
+          value: 0
+        },
+
         device: {
           type: Object,
           notify: true,
@@ -170,7 +120,7 @@
           notify: true,
           value: {
             name: 'My Company',
-            accountBalance: 200000
+            accountBalance: 51000
           }
         },
         possibleDeviceFeatures: {

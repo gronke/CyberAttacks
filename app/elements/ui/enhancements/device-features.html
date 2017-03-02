@@ -32,23 +32,31 @@
                 <tbody>
                   <tr>
                     <th><iron-icon icon="editor:attach-money"></iron-icon></th>
-                    <td>15</td>
+                    <td>[[selectedFeature.cost]]</td>
                   </tr>
-                  <tr>
-                    <th><iron-icon icon="av:av-timer"></iron-icon></th>
-                    <td>3 rounds</td>
-                  </tr>
-                  <tr>
-                    <th><iron-icon icon="av:av-timer"></iron-icon></th>
-                    <td>3 rounds</td>
-                  </tr>
+                  <template is="dom-if" if="[[selectedFeature.recurringCost]]">
+                    <tr>
+                      <th><iron-icon icon="av:av-timer"></iron-icon></th>
+                      <td>[[selectedFeature.recurringCost]]</td>
+                    </tr>
+                  </template>
+                  <template is="dom-if" if="[[selectedFeature.roundsToActivate]]">
+                    <tr>
+                      <th><iron-icon icon="av:av-timer"></iron-icon></th>
+                      <td>
+                        <span>[[selectedFeature.roundsToActivate]]</span>
+                        rounds
+                      </td>
+                    </tr>
+                  </template>
                 </tbody>
               </table>
 
               <p>
                 <paper-button raised 
                   class="primary"
-                  on-click="addFeatureToDevice">Add to Device</paper-button>
+                  on-click="addFeatureToDevice"
+                  disabled$="[[!hasCompanySufficientFunds(selectedFeature.cost, company.accountBalance)]]">Add to Device</paper-button>
               </p>
             </template>
           </div>
@@ -84,6 +92,11 @@
           },
 
           device: {
+            type: Object,
+            notify: true
+          },
+
+          company: {
             type: Object,
             notify: true
           },
@@ -163,12 +176,23 @@
         },
 
         addFeatureToDevice: function(e) {
-          this.push('device.features', this.selectedFeature);          
+          
+          if(this.company.accountBalance < this.selectedFeature.cost) {
+            throw new Error('Insufficient Funds');
+          }
+
+          this.set('company.accountBalance', this.company.accountBalance - this.selectedFeature.cost);
+          this.push('device.features', this.selectedFeature);
           this._onUpdateDeviceFeatures();
+
         },
 
         isTabSelected: function(name) {
           return (this.selectedTab === name);
+        },
+
+        hasCompanySufficientFunds: function() {
+          return (this.company && this.company.accountBalance && (this.company.accountBalance >= this.selectedFeature.cost));
         },
 
         _getCurrentFeatures: function() {
