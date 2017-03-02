@@ -1,5 +1,18 @@
 @import "colors";
 
+@each $breakpoint in $breakpoints {
+  $name: nth($breakpoint, 1);
+  $size: nth($breakpoint, 2);
+  @if ($name == 'md') {
+    @media only screen and (min-width: $size) {
+      ui-enhancements,
+      ui-dashbord {
+        margin: 20px;
+      }
+    }
+  }
+}
+
 html, body {
   font-family: Helvetica;
   font-size: 15px;
@@ -7,6 +20,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
   background: $backgroundColor;
   margin: 0;
+
+  margin-top: 32px;
 }
 
 .no-padding {
@@ -63,9 +78,10 @@ ui-controls {
 
 ui-enhancements {
   position: relative;
-  margin-top: 64px;
   overflow: hidden;
   display: block;
+  width: 100%;
+  box-shadow: 1px 1px 1px #888;
 
   ul#tabs, #tabs > li {
     list-style-type: none;
@@ -77,7 +93,11 @@ ui-enhancements {
     padding: 1em;
     cursor: pointer;
     text-align: center;
-    box-shadow: inset 2px -1px 5px #AAA;
+    background-color: #BBB;
+    color: #333;
+    //box-shadow: inset 2px -1px 3px #AAA;
+    border-left: 1px solid #ccc;
+    border-collapse: collapse;
   }
 
   ul#tabs li:first-child {
@@ -90,13 +110,13 @@ ui-enhancements {
     box-shadow: none;
     color: $contrastColor;
     font-weight: bold;
+    box-shadow: 2px -4px 4px black;
+    border-left: none;
   }
 
   #content {
     background: white;
     padding: 0.5em 0;
-
-    box-shadow: 0px 3px 5px #888;
   }
 
   ui-enhancements-device-features {
@@ -198,25 +218,51 @@ ui-enhancements {
 ui-dashboard {
   position: relative;
   display: block;
-  width: 100%;
   padding: 12px;
-  margin-top: 12px;
-  background: white;
+  width: 100%;
+
+  h1 {
+    padding-top: 20px;
+    margin: 0;
+    font-size: 20px;
+  }
+
+  h2 {
+    font-size: 16px;
+
+  }
 
   table.feature-table {
 
     border-spacing: 0;
     border-collapse: separate;
+    width: 100%;
 
     th, td {
+
       margin: 0;
-    }
-    th {
+      padding: 6px;
       text-align: left;
+      vertical-align: top;
+
+      &:first-child {
+        padding-left: 0;
+      }
+
     }
-    th, td {
-      padding: 12px;
-      text-align: center;
+
+    tr {
+      &:first-child {
+        th, td {
+          padding-top: 0;
+        }
+      }
+
+      &:last-of-type {
+        th, td {
+          padding-bottom: 0;
+        }
+      }
     }
 
     // td:first-child {
@@ -226,6 +272,7 @@ ui-dashboard {
     tr:nth-child(2n+3) {
       background: $backgroundColor;
     }
+
   }
 }
 
@@ -272,10 +319,6 @@ app-drawer {
   --app-drawer-content-container: {
     background-color: #B0BEC5;
   }
-}
-
-sample-content {
-  padding-top: 64px;
 }
 
 paper-tab:focus .tab-content {

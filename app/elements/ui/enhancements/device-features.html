@@ -11,7 +11,7 @@
 
       <template is="dom-if" if="{{availableFeatures.length}}">
         <div class="row">
-          <div class="col-xs-3 no-padding">
+          <div class="col-xs-3 col-md-6 no-padding">
             <div class="shop-list">
               <ul>
                 <template is="dom-repeat" items="[[availableFeatures]]">
@@ -24,7 +24,7 @@
               </ul>
             </div>
           </div>
-          <div class="col-xs-9 item-details">
+          <div class="col-xs-9 col-md-6 item-details">
             <template is="dom-if" if="selectedFeature">
               <h3>[[selectedFeature.name]]</h3>
               <p>[[selectedFeature.description]]</p>
@@ -32,19 +32,15 @@
                 <tbody>
                   <tr>
                     <th><iron-icon icon="editor:attach-money"></iron-icon></th>
-                    <td>once</td>
-                    <td>recurring</td>
-                  </tr>
-                  <tr>
-                    <th>&nbsp;</th>
                     <td>15</td>
-                    <td>1</td>
                   </tr>
-                </tbody>
-                <tbody>
                   <tr>
                     <th><iron-icon icon="av:av-timer"></iron-icon></th>
-                    <td colspan="2">3 rounds</td>
+                    <td>3 rounds</td>
+                  </tr>
+                  <tr>
+                    <th><iron-icon icon="av:av-timer"></iron-icon></th>
+                    <td>3 rounds</td>
                   </tr>
                 </tbody>
               </table>

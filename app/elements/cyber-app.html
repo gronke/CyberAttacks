@@ -49,16 +49,30 @@
     <div id="ui">
       <ui-controls></ui-controls>
 
-      <template is="dom-if" if="possibleDeviceFeatures">
-        <ui-enhancements
-          device="{{device}}"
-          possible-device-features="{{possibleDeviceFeatures}}">
-        </ui-enhancements>
-      </template>
+      <div class="container">
+        <div class="row">
 
-      <ui-dashboard
-        device="{{device}}">
-      </ui-dashboard>
+          <div class="col-md-9 col-xs-12">
+            <div class="row">
+              <template is="dom-if" if="possibleDeviceFeatures">
+                <ui-enhancements
+                  device="{{device}}"
+                  possible-device-features="{{possibleDeviceFeatures}}">
+                </ui-enhancements>
+              </template>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-xs-12">
+            <div class="row">
+              <ui-dashboard
+                device="{{device}}">
+              </ui-dashboard>
+            </div>
+          </div>
+
+        </div>  
+      </div>
 
       <ui-events></ui-events>
     </div>
