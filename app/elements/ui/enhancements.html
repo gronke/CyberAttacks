@@ -38,15 +38,24 @@
           </template>
 
           <template is="dom-if" if="[[_isTabSelected('Device Security', selectedTab)]]">
-            <ui-enhancements-device-features></ui-enhancements-device-features>  
+            <ui-enhancements-device-features
+              device="{{device}}"
+              company="{{company}}"
+              possible-features="[[possibleDeviceSecurity]]"></ui-enhancements-device-features>  
           </template>
 
           <template is="dom-if" if="[[_isTabSelected('Company Infrastructure', selectedTab)]]">
-            <ui-enhancements-device-features></ui-enhancements-device-features>  
+            <ui-enhancements-device-features
+              device="{{device}}"
+              company="{{company}}"
+              possible-features="[[possibleCompanyInfrastructure]]"></ui-enhancements-device-features>  
           </template>
 
           <template is="dom-if" if="[[_isTabSelected('Company Security', selectedTab)]]">
-            <ui-enhancements-device-features></ui-enhancements-device-features>  
+            <ui-enhancements-device-features
+              device="{{device}}"
+              company="{{company}}"
+              possible-features="[[possibleCompanySecurity]]"></ui-enhancements-device-features>  
           </template>
         </div>
       </div>
