@@ -249,7 +249,7 @@
 
             // filter already added features
             .filter((possibleFeature) => {
-              var features = this.device.features || [];
+              var features = (this.device && this.device.features) ? this.device.features : [];
               return features
                 .map((feature) => feature.name)
                 .indexOf(possibleFeature.name) === -1;
