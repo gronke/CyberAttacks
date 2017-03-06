@@ -89,15 +89,25 @@ ui-enhancements {
     padding: 0;
   }
 
-  ul#tabs li {
-    padding: 1em;
-    cursor: pointer;
-    text-align: center;
-    background-color: #BBB;
-    color: #333;
-    //box-shadow: inset 2px -1px 3px #AAA;
-    border-left: 1px solid #ccc;
-    border-collapse: collapse;
+  ul#tabs {
+    display: table;
+    width: 100%;
+    min-height: 60px;
+
+    li {
+      cursor: pointer;
+      text-align: center;
+      background-color: #BBB;
+      color: #333;
+      min-height: 40px;
+      display: table-cell;
+      vertical-align: middle;
+      padding: 12px;
+      width: 20%;
+      //box-shadow: inset 2px -1px 3px #AAA;
+      border-left: 1px solid #ccc;
+      border-collapse: collapse;
+    }
   }
 
   ul#tabs li:first-child {
@@ -122,13 +132,13 @@ ui-enhancements {
   ui-enhancements-device-features {
 
     display: block;
-    margin-top: 10px;
+    margin: 10px 8px;
 
     .shop-list {
       position: relative;
 
       ul {
-        position: absolute;
+        position: relative;
         width: 100%;
         list-style-type: none;
         padding: 0;
