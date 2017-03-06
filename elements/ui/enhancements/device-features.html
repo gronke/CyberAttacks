@@ -214,6 +214,7 @@
 
         filterAvailableFeatures: function() {
 
+          var self = this;
           var currentFeatures = this._getCurrentFeatureNames();
 
           if(!this.possibleFeatures) {
@@ -245,7 +246,7 @@
 
             // filter already added features
             .filter((possibleFeature) => {
-              var features = this.features || [];
+              var features = self.features || [];
               return features
                 .map((feature) => feature.name)
                 .indexOf(possibleFeature.name) === -1;
