@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="import" href="./enhancements/device-features.html">
-<link rel="import" href="./enhancements/device-security.html">
-<link rel="import" href="./enhancements/company-infrastructure.html">
-<link rel="import" href="./enhancements/company-security.html">
+  <link rel="import" href="./enhancements/device-features.html">
+  <link rel="import" href="./enhancements/device-security.html">
+  <link rel="import" href="./enhancements/company-infrastructure.html">
+  <link rel="import" href="./enhancements/company-security.html">
 </head>
 <body>
 
@@ -32,21 +32,30 @@
         <div class="container-fluid">
           <template is="dom-if" if="[[_isTabSelected('Device Features', selectedTab)]]">
             <ui-enhancements-device-features
-              device="{{device}}"
+              features="{{device.features}}"
               company="{{company}}"
               possible-features="[[possibleDeviceFeatures]]"></ui-enhancements-device-features>  
           </template>
 
           <template is="dom-if" if="[[_isTabSelected('Device Security', selectedTab)]]">
-            <ui-enhancements-device-features></ui-enhancements-device-features>  
+            <ui-enhancements-device-features
+              features="{{device.security}}"
+              company="{{company}}"
+              possible-features="[[possibleDeviceSecurity]]"></ui-enhancements-device-features>  
           </template>
 
           <template is="dom-if" if="[[_isTabSelected('Company Infrastructure', selectedTab)]]">
-            <ui-enhancements-device-features></ui-enhancements-device-features>  
+            <ui-enhancements-device-features
+              features="{{company.infrastructure}}"
+              company="{{company}}"
+              possible-features="[[possibleCompanyInfrastructure]]"></ui-enhancements-device-features>  
           </template>
 
           <template is="dom-if" if="[[_isTabSelected('Company Security', selectedTab)]]">
-            <ui-enhancements-device-features></ui-enhancements-device-features>  
+            <ui-enhancements-device-features
+              features="{{company.security}}"
+              company="{{company}}"
+              possible-features="[[possibleCompanySecurity]]"></ui-enhancements-device-features>  
           </template>
         </div>
       </div>
@@ -65,6 +74,22 @@
             type: Object,
             notify: true
           },
+
+          possibleDeviceSecurity: {
+            type: Object,
+            notify: true
+          },
+
+          possibleCompanyInfrastructure: {
+            type: Object,
+            notify: true
+          },
+
+          possibleCompanySecurity: {
+            type: Object,
+            notify: true
+          },
+
           device: Object,
 
           selectedTab: {

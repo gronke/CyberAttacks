@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <dom-module id="possible-device-security">
+    <script>
+      Polymer({
+
+        is: 'possible-device-security',
+
+        properties: {
+          data: {
+            type: Array,
+            notify: true,
+            value: [
+              {
+                "name": "Reset Button",
+                "description": "Gives the User the ability to reset a device after a crash without contacting the support.",
+                "cost": 5000,
+                "roundsToActivate": 1
+              },{
+                "name": "Firewall",
+                "description": "Ensures unnecessary ports are closed and outgoing connections are limited to a minimum.",
+                "cost": 30000,
+                "revenue": 0
+              },{
+                "name": "Secure Boot",
+                "description": "The device bootloader will only boot signed firmware.",
+                "cost": 15000
+              },{
+                "name": "Encrypted Connections",
+                "description": "Connections from or to the device are encrypted.",
+                "cost": 20000
+              }, {
+                "name": "Firmware Updates",
+                "description": "The software running on the device can be updated after it was shipped to the customer.",
+                "cost": 10000
+              }, {
+                "name": "Signed Updates",
+                "description": "The device checks the signature of the firmware binary before applying it to the device",
+                "cost": 20000,
+                "recurring": 3000,
+                "dependencies": [
+                  "Firmware Updates"
+                ]
+              }, {
+                "name": "Online Updates",
+                "description": "The device can download firmware updates when it is connected to the internet",
+                "cost": 20000,
+                "recurring": 5000,
+                "dependencies": [
+                  "Firmware Updates"
+                ]
+              }, {
+                "name": "Automatic Updates",
+                "description": "The device automatically updates itself as soon as the update is available",
+                "cost": 2000,
+                "dependencies": [
+                  "Online Updates"
+                ]
+              }
+            ]
+          }
+
+        }
+      });
+    </script>
+  </dom-module>
+</body>
+</html>

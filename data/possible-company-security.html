@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <dom-module id="possible-company-security">
+    <script>
+      Polymer({
+
+        is: 'possible-company-security',
+
+        properties: {
+          data: {
+            type: Array,
+            notify: true,
+            value: [
+              {
+                "name": "Security Awareness Trainings",
+                "description": "Teach your employee's general rules of IT security.",
+                "cost": 1000,
+                "recurring": 1000
+              }
+            ]
+          }
+
+        }
+      });
+    </script>
+  </dom-module>
+</body>
+</html>

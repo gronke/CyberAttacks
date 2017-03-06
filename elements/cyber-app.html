@@ -16,29 +16,22 @@
   <link rel="import" href="ui/enhancements.html">
   <link rel="import" href="ui/dashboard.html">
   <link rel="import" href="ui/events.html">
+
+  <!-- data -->
+  <link rel="import" href="../data/possible-device-features.html">
+  <link rel="import" href="../data/possible-device-security.html">
+  <link rel="import" href="../data/possible-company-infrastructure.html">
+  <link rel="import" href="../data/possible-company-security.html">
 </head>
 <body>
   <dom-module id="cyber-app">
   <template>
 
     <div id="data">
-
-      <iron-ajax auto
-        url="../data/possible-device-features.json"
-        last-response="{{possibleDeviceFeatures}}"></iron-ajax>
-
-      <!--     
-      <iron-ajax auto
-        url="/data/possible-device-security.json"
-        last-response="{{possibleDeviceSecurity}}"></iron-ajax>
-      <iron-ajax auto
-        url="/data/possible-company-infrastructure.json"
-        last-response="{{possibleCompanyInfrastructure}}"></iron-ajax>
-      <iron-ajax auto
-        url="/data/possible-company-security.json"
-        last-response="{{possibleCompanySecurity}}"></iron-ajax>
-       -->
-
+      <possible-device-features data="{{possibleDeviceFeatures}}"></possible-device-features>
+      <possible-device-security data="{{possibleDeviceSecurity}}"></possible-device-security>
+      <possible-company-infrastructure data="{{possibleCompanyInfrastructure}}"></possible-company-infrastructure>
+      <possible-company-security data="{{possibleCompanySecurity}}"></possible-company-security>
     </div>
 
     <div id="ui">
@@ -59,7 +52,10 @@
                 <ui-enhancements
                   device="{{device}}"
                   company="{{company}}"
-                  possible-device-features="{{possibleDeviceFeatures}}">
+                  possible-device-features="{{possibleDeviceFeatures}}"
+                  possible-device-security="{{possibleDeviceSecurity}}"
+                  possible-company-infrastructure="{{possibleCompanyInfrastructure}}"
+                  possible-company-security="{{possibleCompanySecurity}}">
                 </ui-enhancements>
               </template>
             </div>
@@ -102,7 +98,8 @@
           notify: true,
           value: {
             name: 'My Device',
-            features: []
+            features: [],
+            security: []
             // features: [{
             //   "name": "Wifi",
             //   "cost": 8,
@@ -119,7 +116,9 @@
           notify: true,
           value: {
             name: 'My Company',
-            accountBalance: 100000
+            accountBalance: 100000,
+            infrastructure: [],
+            security: []
           }
         },
         possibleDeviceFeatures: {
@@ -167,7 +166,7 @@
         var totalRevenue = 0;
         if(this.device && this.device.features && this.device.features.length) {
           totalRevenue = this.device.features
-            .map((feature) => feature.revenue)
+            .map((feature) => feature.revenue || 0)
             .reduce((curr, next) => next + curr);
         }
         this.set('totalRevenue', totalRevenue);
