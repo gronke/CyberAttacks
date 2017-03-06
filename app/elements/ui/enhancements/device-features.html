@@ -97,7 +97,7 @@
             notify: true
           },
 
-          device: {
+          features: {
             type: Object,
             notify: true
           },
@@ -116,7 +116,7 @@
         },
 
         observers: [
-          '_onUpdateDeviceFeatures(device.features)',
+          '_onUpdateDeviceFeatures(features)',
           '_onUpdatePossibleFeatures(possibleFeatures)',
           '_onUpdateSelectedTab(selectedTab)',
           '_onUpdateAvailableFeatures(availableFeatures)'
@@ -188,7 +188,7 @@
           }
 
           this.set('company.accountBalance', this.company.accountBalance - this.selectedFeature.cost);
-          this.push('device.features', this.selectedFeature);
+          this.push('features', this.selectedFeature);
           this._onUpdateDeviceFeatures();
 
         },
@@ -202,11 +202,7 @@
         },
 
         _getCurrentFeatures: function() {
-          if(!this.device) {
-            return [];
-          }
-
-          return this.device.features;
+          return this.features || [];
         },
 
         _getCurrentFeatureNames: function() {
@@ -249,7 +245,7 @@
 
             // filter already added features
             .filter((possibleFeature) => {
-              var features = (this.device && this.device.features) ? this.device.features : [];
+              var features = this.features || [];
               return features
                 .map((feature) => feature.name)
                 .indexOf(possibleFeature.name) === -1;
