@@ -50,6 +50,7 @@
             <div class="row">
               <template is="dom-if" if="possibleDeviceFeatures">
                 <ui-enhancements
+                  round="[[round]]"
                   device="{{device}}"
                   company="{{company}}"
                   possible-device-features="{{possibleDeviceFeatures}}"
@@ -149,13 +150,16 @@
 
       nextRound: function() {
 
+        // Phase 0: Bump Counter
         this.set('round', this.round+1);
+        this.bumpCounters();
+        this.updateTotalRevenue();
 
         // Phase 1: Revenue
         this.set('company.accountBalance', this.company.accountBalance + this.totalRevenue); 
 
         // Phase 2: Events
-        console.log('Nothing Happened');
+        // console.log('Nothing Happened');
 
         // Phase 3: Buy
 
@@ -163,25 +167,121 @@
       },
 
       _onUpdateDeviceFeatures: function() {
-        var totalRevenue = 0;
-        if(this.device && this.device.features && this.device.features.length) {
-          totalRevenue = this.device.features
-            .map((feature) => feature.revenue || 0)
-            .reduce((curr, next) => next + curr);
-        }
-        this.set('totalRevenue', totalRevenue);
+        this.updateTotalRevenue();
       },
 
-      // addSelectedDeviceFeature: function() {
-      //   let selectedOption = this.$['select-additional-device-feature'].value;
+      bumpCounters: function() {
 
-      //   let feature = this.possibleDeviceFeatures
-      //     .filter((feature) => feature.name === selectedOption)[0];
+        var deviceFeatures = this._bumpCounters('device.features');
+        this.device.features = [];
+        this.device.features = deviceFeatures;
+        this.notifyPath('device.features');
 
-      //   this.push('device.productFeatures', feature);
-      //   //this.set('device.productFeatures', this.device.productFeatures);
-      // }
-    })
+        var deviceSecurity = this._bumpCounters('device.security');
+        this.device.security = [];
+        this.device.security = deviceSecurity;
+        this.notifyPath('device.security');
+
+        var companyInfrastructure = this._bumpCounters('company.infrastructure');
+        this.company.infrastructure = [];
+        this.company.infrastructure = companyInfrastructure;
+        this.notifyPath('company.infrastructure');
+
+        var companySecurity = this._bumpCounters('company.security');
+        this.company.security = [];
+        this.company.security = companySecurity;
+        this.notifyPath('company.security');
+
+      },
+
+      _bumpCounters: function(path) {
+
+        var out = [];
+        var target = this._getPath(path);
+
+        if(target) {
+          out = target
+            .map((feature, index) => {
+
+              var clone = this._clone(feature);
+              clone.ready = false;
+
+              if(clone.roundsToActivate == undefined) {
+                clone.roundsToActivate = 0;
+              }
+              
+              if(clone.roundsToActivate > 0) {
+                clone.roundsToActivate--;
+              }
+
+              if(clone.roundsToActivate === 0) {
+                clone.ready = true;
+              }
+
+              return clone;
+
+            });
+
+        }
+
+        return out;
+
+      },
+
+      _getPath(path, obj) {
+
+        obj = obj || this;
+
+        // input variable
+        var keys = path.split('.');
+        var subkeys = keys.splice(1);
+
+        if(!obj[keys[0]]) {
+          return undefined;
+        }
+
+        if(subkeys.length === 0) {
+          return obj[keys[0]];
+        }
+
+        return this._getPath(subkeys.join('.'), obj[keys[0]]);
+
+      },
+
+      _clone: function(obj) {
+        var out = {};
+        Object.keys(obj)
+          .forEach((key) => {
+            if(obj[key] instanceof Object) {
+              out[key] = this._clone(obj[key]);
+            } else {
+              out[key] = obj[key];
+            }
+          });
+        return out;
+      },
+
+      updateTotalRevenue: function() {
+        var totalRevenue = 0;
+        if(this.device && this.device.features && this.device.features.length) {
+
+          var activeFeatures = this.device.features
+            .filter((feature) => (this.round >= (feature.round + feature.roundsToActivate)));
+
+          if(activeFeatures.length > 0) {
+            totalRevenue = activeFeatures
+              .map((feature) => feature.revenue || 0)
+              .reduce((curr, next) => next + curr);
+          }          
+
+        }
+
+        if(totalRevenue !== this.totalRevenue) {
+          this.set('totalRevenue', totalRevenue);
+        }
+      }
+
+    });
 
   </script>
 </body>
