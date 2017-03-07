@@ -4,6 +4,7 @@
   <link rel="import" href="../../../bower_components/iron-icon/iron-icon.html">
   <link rel="import" href="../../../bower_components/iron-icons/editor-icons.html">
   <link rel="import" href="../../../bower_components/iron-icons/av-icons.html">
+  <link rel="import" href="../../../bower_components/paper-progress/paper-progress.html">
 </head>
 <body>
   <dom-module id="ui-enhancements-device-features">
@@ -17,8 +18,14 @@
                 <template is="dom-repeat" items="[[availableFeatures]]">
                   <li on-click="selectTab"
                     selected$="[[isTabSelected(item.name, selectedTab)]]">
-                    <div class="name">[[item.name]]</div>
-                    <div class="progress"></div>
+                    <div class="name">
+                      <span>[[item.name]]</span>
+                    </div>
+                    <template is="dom-if" if="[[item.percentDone]]">
+                      <div class="progress">
+                        <paper-progress value="{{item.percentDone}}"></paper-progress>
+                      </div>
+                    </template>
                   </li>
                 </template>
               </ul>
@@ -82,6 +89,11 @@
 
         properties: {
 
+          round: {
+            type: Number,
+            notify: true
+          },
+
           selectedTab: {
             type: String,
             reflectToAttribute: true
@@ -116,7 +128,7 @@
         },
 
         observers: [
-          '_onUpdateDeviceFeatures(features)',
+          '_onUpdateInstanceFeatures(features)',
           '_onUpdatePossibleFeatures(possibleFeatures)',
           '_onUpdateSelectedTab(selectedTab)',
           '_onUpdateAvailableFeatures(availableFeatures)'
@@ -130,7 +142,7 @@
           }
 
           var filteredFeatures = this.availableFeatures
-            .filter((feature) => feature.name === this.selectedTab);
+            .filter((feature) => (feature.name === this.selectedTab));
 
           if(filteredFeatures.length > 0) {
             this.set('selectedFeature', filteredFeatures[0]);
@@ -146,7 +158,7 @@
           //this._onUpdateSelectedTab();
         },
 
-        _onUpdateDeviceFeatures: function() {
+        _onUpdateInstanceFeatures: function() {
           this._updateAvailableFeatures();
           this._fallbackToDefaultSelectedTab();
           //this._onUpdateSelectedTab();
@@ -157,7 +169,9 @@
         },
 
         _updateAvailableFeatures: function() {
-          this.set('availableFeatures', this.filterAvailableFeatures());
+          this.availableFeatures = [];
+          this.availableFeatures = this.filterAvailableFeatures();
+          this.notifyPath('availableFeatures');
         },
 
         _fallbackToDefaultSelectedTab: function() {
@@ -169,11 +183,13 @@
             return;
           }
 
-          var isListedFeatureSelected = this.availableFeatures
-            .filter((item) => (item.name === this.selectedTab)) > 0;
+          var filteredFeature = this.availableFeatures
+            .filter((item) => (item.name === this.selectedTab));
+          var isListedFeatureAvailable = filteredFeature.length > 0;
 
-          if(!this.selectedTab || !isListedFeatureSelected) {
-            this.set('selectedTab', availableFeatures[0].name);
+          var selectedTab = (filteredFeature.length > 0) ? filteredFeature[0].name : availableFeatures[0].name;
+          if(selectedTab !== this.get('selectedTab')) {
+            this.set('selectedTab', selectedTab);
           }
         },
 
@@ -182,14 +198,22 @@
         },
 
         addFeatureToDevice: function(e) {
+
+          var feature = this.get('selectedFeature');
+
+          feature.round = this.get('round');
+          feature.roundsToActivate = feature.roundsToActivate || 0;
+          feature._roundsToActivate = feature.roundsToActivate;
+
+          feature.ready = false;
           
-          if(this.company.accountBalance < this.selectedFeature.cost) {
+          if(this.company.accountBalance < feature.cost) {
             throw new Error('Insufficient Funds');
           }
 
-          this.set('company.accountBalance', this.company.accountBalance - this.selectedFeature.cost);
-          this.push('features', this.selectedFeature);
-          this._onUpdateDeviceFeatures();
+          this.set('company.accountBalance', this.company.accountBalance - feature.cost);
+          this.push('features', feature);
+          this._onUpdateInstanceFeatures();
 
         },
 
@@ -202,7 +226,12 @@
         },
 
         _getCurrentFeatures: function() {
-          return this.features || [];
+          if(!this.features) {
+            return [];
+          }
+
+          return this.features
+            .filter((feature) => feature.ready);
         },
 
         _getCurrentFeatureNames: function() {
@@ -214,13 +243,14 @@
 
         filterAvailableFeatures: function() {
 
+          var self = this;
           var currentFeatures = this._getCurrentFeatureNames();
 
           if(!this.possibleFeatures) {
             return [];
           }
 
-          return this.possibleFeatures
+          var filteredFeatures = this.possibleFeatures
 
             // filter unmet dependencies
             .filter((possibleFeature) => {
@@ -243,14 +273,47 @@
               
             })
 
-            // filter already added features
+            .map((possibleFeature) => {
+
+              possibleFeature.percentDone = 0;
+              possibleFeature.ready = false;
+
+              if(this.features) {
+                this.features
+                  .filter((feature) => {
+                    return (feature.name === possibleFeature.name);
+                  })
+                  .forEach((feature) => {
+                    possibleFeature = this._clone(possibleFeature);
+                    possibleFeature.percentDone = 100 - Math.round(100 / feature._roundsToActivate * (feature.roundsToActivate - 1));
+                    possibleFeature.ready = feature.ready;
+                  });
+              }
+
+              return possibleFeature;
+
+            })
+
+            // filter ready items
             .filter((possibleFeature) => {
-              var features = this.features || [];
-              return features
-                .map((feature) => feature.name)
-                .indexOf(possibleFeature.name) === -1;
+              return possibleFeature.ready !== true;
             });
 
+            return filteredFeatures;
+
+        },
+
+        _clone: function(obj) {
+          var out = {};
+          Object.keys(obj)
+            .forEach((key) => {
+              if(obj[key] instanceof Object) {
+                out[key] = this._clone(obj[key]);
+              } else {
+                out[key] = obj[key];
+              }
+            });
+          return out;
         }
 
       });

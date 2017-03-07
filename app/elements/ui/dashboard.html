@@ -19,10 +19,12 @@
                   <th>Revenue</th>
                 </tr>
                 <template is="dom-repeat" items="[[device.features]]">
-                  <tr>
-                    <td>[[item.name]]</td>
-                    <td>$ <span>[[item.revenue]]</span></td>
-                  </tr>
+                  <template is="dom-if" if="[[item.ready]]">
+                    <tr>
+                      <td>[[item.name]]</td>
+                      <td>$ <span>[[item.revenue]]</span></td>
+                    </tr>
+                  </template>
                 </template>
               </table>
             </div>
@@ -31,13 +33,11 @@
               <h2>Device Security</h2>
               <table class="feature-table">
                 <tr>
-                  <th>Feature</th>
-                  <th>Revenue</th>
+                  <th>Security Feature</th>
                 </tr>
                 <template is="dom-repeat" items="[[device.security]]">
                   <tr>
                     <td>[[item.name]]</td>
-                    <td>$ <span>[[item.revenue]]</span></td>
                   </tr>
                 </template>
               </table>

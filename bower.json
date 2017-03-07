@@ -32,6 +32,7 @@
     "paper-fab": "PolymerElements/paper-fab#^1.2.1",
     "iron-icons": "PolymerElements/iron-icons#^1.2.0",
     "paper-tabs": "PolymerElements/paper-tabs#^1.8.0",
-    "paper-vert-tabs": "Evanfeenstra/paper-vert-tabs"
+    "paper-vert-tabs": "Evanfeenstra/paper-vert-tabs",
+    "paper-progress": "PolymerElements/paper-progress#^1.0.11"
   }
 }

@@ -113,6 +113,7 @@ gulp.task('copy:bower', function () {
       'paper-button/paper-button.html',
       'paper-riple/paper-riple.html',
       'paper-behaviours/*.html',
+      'paper-progress/*.html',
       'paper-a11y-keys-behavior/*.html',
       'paper-styles/*.html',
       'promise-polyfill/*.{html,js}',

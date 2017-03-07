@@ -156,6 +156,21 @@ ui-enhancements {
           display: block;
           overflow: hidden;
           position: relative;
+          box-sizing: border-box;
+
+          .progress {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0px;
+            padding: 0 12px 6px 12px;
+            pointer-events: none;
+            
+            paper-progress {
+              height: 2px;
+              width: 100%;
+            }
+          }
 
           &[selected] {
             border-right: 1px solid white;
@@ -166,22 +181,18 @@ ui-enhancements {
               z-index: 100;
             }
 
-            .progress {
-              position: absolute;
-              background: lightgreen;
-              margin: 5px;
-              bottom: 0;
-              height: 2px;
-              left: 0;
-              right: 75%;
-              pointer-events: none;
-              transition: all 2s;
-              z-index: -1;
-            }
-
-            &:hover .progress {
-              right: 25%;
-            }
+            // .progress {
+            //   position: absolute;
+            //   background: lightgreen;
+            //   margin: 5px;
+            //   bottom: 0;
+            //   height: 2px;
+            //   left: 0;
+            //   right: 75%;
+            //   pointer-events: none;
+            //   transition: all 2s;
+            //   z-index: -1;
+            // }
 
           }
         }
