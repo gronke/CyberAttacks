@@ -143,7 +143,7 @@
       observers: [
         '_onUpdateDeviceFeatures(device.features.*)'
       ],
-
+ 
       listeners: {
         'nextround': 'nextRound'
       },
@@ -214,8 +214,13 @@
                 clone.roundsToActivate--;
               }
 
-              if(clone.roundsToActivate === 0) {
+              if(clone.roundsToActivate <= 1) {
                 clone.ready = true;
+                clone.new = true;
+              }
+
+              if(clone.roundsToActivate === 0) {
+                clone.new = false;
               }
 
               return clone;
@@ -266,7 +271,8 @@
         if(this.device && this.device.features && this.device.features.length) {
 
           var activeFeatures = this.device.features
-            .filter((feature) => (this.round >= (feature.round + feature.roundsToActivate)));
+            //.filter((feature) => (this.round >= (feature.round + feature.roundsToActivate)));
+            .filter((feature) => feature.ready)
 
           if(activeFeatures.length > 0) {
             totalRevenue = activeFeatures

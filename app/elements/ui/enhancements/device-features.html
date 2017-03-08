@@ -277,6 +277,7 @@
 
               possibleFeature.percentDone = 0;
               possibleFeature.ready = false;
+              possibleFeature.new = false;
 
               if(this.features) {
                 this.features
@@ -287,6 +288,7 @@
                     possibleFeature = this._clone(possibleFeature);
                     possibleFeature.percentDone = 100 - Math.round(100 / feature._roundsToActivate * (feature.roundsToActivate - 1));
                     possibleFeature.ready = feature.ready;
+                    possibleFeature.new = feature.new;
                   });
               }
 
@@ -296,7 +298,7 @@
 
             // filter ready items
             .filter((possibleFeature) => {
-              return possibleFeature.ready !== true;
+              return (possibleFeature.ready !== true) || (possibleFeature.new === true);
             });
 
             return filteredFeatures;
