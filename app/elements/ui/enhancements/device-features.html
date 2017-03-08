@@ -39,8 +39,20 @@
                 <tbody>
                   <tr>
                     <th><iron-icon icon="editor:attach-money"></iron-icon></th>
-                    <td>$<span>[[selectedFeature.cost]]</span></td>
+                    <td>
+                      $<span>[[selectedFeature.cost]]</span>
+                      once
+                    </td>
                   </tr>
+                  <template is="dom-if" if="[[selectedFeature.recurring]]">
+                    <tr>
+                      <th><iron-icon icon="editor:attach-money"></iron-icon></th>
+                      <td>
+                        $<span>[[selectedFeature.recurring]]</span>
+                        per round
+                      </td>
+                    </tr>
+                  </template>
                   <template is="dom-if" if="[[selectedFeature.roundsToActivate]]">
                     <tr>
                       <th><iron-icon icon="av:av-timer"></iron-icon></th>
@@ -202,10 +214,11 @@
           var feature = this.get('selectedFeature');
 
           feature.round = this.get('round');
-          feature.roundsToActivate = feature.roundsToActivate || 0;
+          feature.roundsToActivate = feature.roundsToActivate || 1;
           feature._roundsToActivate = feature.roundsToActivate;
 
-          feature.ready = false;
+          feature.ready = (feature.roundsToActivate === 1);
+          feature.new = (feature.roundsToActivate === 1);
           
           if(this.company.accountBalance < feature.cost) {
             throw new Error('Insufficient Funds');
