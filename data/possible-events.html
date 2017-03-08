@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+</head>
+<body>
+  <dom-module id="possible-events">
+    <script>
+      Polymer({
+        
+        is: 'possible-events',
+
+        properties: [
+
+          {
+            name: 'device',
+            type: Object,
+            notify: true
+          },
+
+          {
+            name: 'company',
+            type: Object,
+            notify: true
+          },
+
+          {
+            name: 'data',
+            type: Array,
+            value: [
+              {
+                name: 'DDoS Attack on Domain Name Server',
+                description: 'A botnet of infected IoT devices attacks your company\'s DNS servers.',
+                effect: function() {
+
+                  if(this.hasCompanyInfrastructure('Online Shop')) {
+                    console.error('YOU ARE AFFECTED');
+                  } else {
+                    console.info('EVENT DOES NOT APPLY TO YOUR COMPANY');
+                  }
+
+                }
+              }
+            ]
+          },
+        ],
+
+        hasDeviceFeature: function(queryString) {
+
+          if(!this.device) {
+            return false;
+          }
+
+          return this._has(this.device.features);
+
+        },
+
+        hasDeviceSecurity: function(queryString) {
+
+          if(!this.device) {
+            return false;
+          }
+
+          return this._has(this.device.security);
+
+        },
+
+        hasCompanyInfrastructure: function(queryString) {
+
+          if(!this.company) {
+            return false;
+          }
+
+          return this._has(this.company.infrastructure);
+
+        },
+
+        hasCompanySecurity: function(queryString) {
+
+          if(!this.company) {
+            return false;
+          }
+
+          return this._has(this.company.security);
+
+        },
+
+        _has: function(items, queryString) {
+          
+          if(!items) {
+            return false;
+          }
+
+          if(typeof(queryString) !== 'string') {
+            throw new Error('queryString is not a String');
+          }
+
+          return items.filter((item) => (item.name === queryString)) > 0;
+
+        }
+
+      })
+    </script>
+  </dom-module>
+</body>
+</html>

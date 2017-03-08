@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  
+  <link rel="import" href="../../../bower_components/iron-icon/iron-icon.html">
 </head>
 <body>
   <dom-module id="ui-dashboard">
@@ -14,15 +14,18 @@
             <div class="col-xs-6 col-md-12">
               <h2>Device Features</h2>
               <table class="feature-table">
-                <tr>
-                  <th>Feature</th>
-                  <th>Revenue</th>
-                </tr>
                 <template is="dom-repeat" items="[[device.features]]">
                   <template is="dom-if" if="[[item.ready]]">
                     <tr>
                       <td>[[item.name]]</td>
-                      <td>$ <span>[[item.revenue]]</span></td>
+                      <td>
+                        <iron-icon icon="editor:attach-money"></iron-icon>
+                        <span>[[item.cost]]</span>
+                      </td>
+                      <td>
+                        <iron-icon icon="editor:show-chart"></iron-icon>
+                        <span>[[item.revenue]]</span>
+                      </td>
                     </tr>
                   </template>
                 </template>

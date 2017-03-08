@@ -2338,7 +2338,6 @@ keySplices: Polymer.Collection.applySplices(array, splices),
 indexSplices: splices
 };
 var splicesPath = path + '.splices';
-console.log('YEAH!', splicesPath, change)
 this._notifyPath(splicesPath, change);
 this._notifyPath(path + '.length', array.length);
 this.__data__[splicesPath] = {
