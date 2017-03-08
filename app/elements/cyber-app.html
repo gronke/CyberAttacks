@@ -17,16 +17,35 @@
   <link rel="import" href="../data/possible-device-security.html">
   <link rel="import" href="../data/possible-company-infrastructure.html">
   <link rel="import" href="../data/possible-company-security.html">
+  <link rel="import" href="../data/possible-events.html">
 </head>
 <body>
   <dom-module id="cyber-app">
   <template>
 
     <div id="data">
-      <possible-device-features data="{{possibleDeviceFeatures}}"></possible-device-features>
-      <possible-device-security data="{{possibleDeviceSecurity}}"></possible-device-security>
-      <possible-company-infrastructure data="{{possibleCompanyInfrastructure}}"></possible-company-infrastructure>
-      <possible-company-security data="{{possibleCompanySecurity}}"></possible-company-security>
+
+      <possible-events data="{{possibleEvents}}"
+        device="[[device]]" 
+        company="[[company]]">
+      </possible-events>
+
+      <possible-device-features
+        data="{{possibleDeviceFeatures}}">
+      </possible-device-features>
+
+      <possible-device-security
+        data="{{possibleDeviceSecurity}}">
+      </possible-device-security>
+
+      <possible-company-infrastructure
+        data="{{possibleCompanyInfrastructure}}">
+      </possible-company-infrastructure>
+
+      <possible-company-security
+        data="{{possibleCompanySecurity}}">
+      </possible-company-security>
+
     </div>
 
     <div id="ui">
