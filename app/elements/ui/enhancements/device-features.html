@@ -211,14 +211,14 @@
 
         addFeatureToDevice: function(e) {
 
-          var feature = this.get('selectedFeature');
+          var feature = this._clone(this.get('selectedFeature'));
 
           feature.round = this.get('round');
           feature.roundsToActivate = feature.roundsToActivate || 1;
           feature._roundsToActivate = feature.roundsToActivate;
 
           feature.ready = (feature.roundsToActivate === 1);
-          feature.new = (feature.roundsToActivate === 1);
+          feature.new = true;
           
           if(this.company.accountBalance < feature.cost) {
             throw new Error('Insufficient Funds');
@@ -257,7 +257,7 @@
         filterAvailableFeatures: function() {
 
           var self = this;
-          var currentFeatures = this._getCurrentFeatureNames();
+          var currentFeatures = this._getCurrentFeatures();
 
           if(!this.possibleFeatures) {
             return [];
@@ -277,9 +277,31 @@
               possibleFeature.dependencies
                 .forEach((dependency) => {
                    
-                   if(currentFeatures.indexOf(dependency) === -1) {
+                  if(!currentFeatures.length) {
                     allDependenciesMet = false;
+                    return;
+                  }
+
+                  var i, n, currentFeature;
+                  var found = false;
+                   
+                  for(i=0, n=currentFeatures.length; i<n; i++) {
+
+                    currentFeature = currentFeatures[i];
+
+                    if(currentFeature.name === dependency) {
+                      found = true;
+                      if(!currentFeature.ready || currentFeature.new) {
+                        allDependenciesMet = false;
+                      }
+                    }
+ 
+                    if(!found) {
+                      allDependenciesMet = false;
+                    }
+
                    }
+
                 });
               
               return allDependenciesMet;
@@ -291,6 +313,11 @@
               possibleFeature.percentDone = 0;
               possibleFeature.ready = false;
               possibleFeature.new = false;
+
+              // default rounds to activate is 1
+              if(!possibleFeature.roundsToActivate) {
+                possibleFeature.roundsToActivate = 1;
+              }
 
               if(this.features) {
                 this.features
