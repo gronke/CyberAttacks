@@ -25,7 +25,8 @@
 
     <div id="data">
 
-      <possible-events data="{{possibleEvents}}"
+      <possible-events id="events"
+        data="{{possibleEvents}}"
         device="[[device]]" 
         company="[[company]]">
       </possible-events>
@@ -179,7 +180,7 @@
         this.set('company.accountBalance', this.company.accountBalance + this.totalRevenue); 
 
         // Phase 2: Events
-        // console.log('Nothing Happened');
+        this.triggerEvents();
 
         // Phase 3: Buy
 
@@ -200,6 +201,10 @@
 
       _onUpdateCompanySecurity: function() {
         this.updateTotalRevenue();
+      },
+
+      triggerEvents: function() {
+        //return this.$.events.fire();
       },
 
       bumpCounters: function() {
