@@ -355,6 +355,7 @@
                     possibleFeature.percentDone = 100 - Math.round(100 / feature._roundsToActivate * (feature.roundsToActivate - 1));
                     possibleFeature.ready = feature.ready;
                     possibleFeature.new = feature.new;
+                    possibleFeature.roundsToActivate = feature.roundsToActivate;
                     possibleFeature.added = true;
                   });
               }
@@ -374,7 +375,11 @@
               }
 
               if(this._isAlreadyAdded(possibleFeature.name)) {
-                possibleFeature.addButtonDisabledReason = 'Implementing ...';
+                if(possibleFeature.roundsToActivate > 1) {
+                  possibleFeature.addButtonDisabledReason = 'Implementing ... (' + (possibleFeature.roundsToActivate-1) + ' rounds left)';
+                } else {
+                  possibleFeature.addButtonDisabledReason = 'Implementation finished';
+                }
                 return possibleFeature;
               }
 
