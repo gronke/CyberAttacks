@@ -20,7 +20,7 @@
               },{
                 "name": "Firewall",
                 "description": "Ensures unnecessary ports are closed and outgoing connections are limited to a minimum.",
-                "cost": 30000,
+                "cost": 14000,
                 "revenue": 0
               },{
                 "name": "Secure Boot",
@@ -37,23 +37,23 @@
               }, {
                 "name": "Signed Updates",
                 "description": "The device checks the signature of the firmware binary before applying it to the device",
-                "cost": 20000,
-                "recurring": 3000,
+                "cost": 18000,
+                "recurring": 2000,
                 "dependencies": [
                   "Firmware Updates"
                 ]
               }, {
                 "name": "Online Updates",
                 "description": "The device can download firmware updates when it is connected to the internet",
-                "cost": 20000,
-                "recurring": 5000,
+                "cost": 16000,
+                "recurring": 3000,
                 "dependencies": [
                   "Firmware Updates"
                 ]
               }, {
                 "name": "Automatic Updates",
                 "description": "The device automatically updates itself as soon as the update is available",
-                "cost": 2000,
+                "cost": 4000,
                 "dependencies": [
                   "Online Updates"
                 ]
