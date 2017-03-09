@@ -78,9 +78,10 @@
                 <paper-button raised 
                   class="primary"
                   on-click="addFeatureToDevice"
-                  disabled$="[[!hasCompanySufficientFunds(selectedFeature.cost, company.accountBalance)]]">Add to Device</paper-button>
-                <template is="dom-if" if="[[!hasCompanySufficientFunds(selectedFeature.cost, company.accountBalance)]]">
-                  <div class="error-message">Insufficient Funds</div>
+                  disabled$="[[selectedFeature.addButtonDisabledReason]]">Add to Device</paper-button>
+
+                <template is="dom-if" if="[[selectedFeature.addButtonDisabledReason]]">
+                  <div class="error-message">[[selectedFeature.addButtonDisabledReason]]</div>
                 </template>
               </form>
             </template>
@@ -211,21 +212,32 @@
 
         addFeatureToDevice: function(e) {
 
-          var feature = this._clone(this.get('selectedFeature'));
+          var newFeature = this._clone(this.get('selectedFeature'));
 
-          feature.round = this.get('round');
-          feature.roundsToActivate = feature.roundsToActivate || 1;
-          feature._roundsToActivate = feature.roundsToActivate;
+          // check if feature is already in the list
+          if(this.features.length) {
+            var isAlreadyListed = this.features
+              .filter((feature) => (feature.name === newFeature.name))
+              .length === 1;
+            if(isAlreadyListed) {
+              console.log('boing');
+              return;
+            }
+          }
 
-          feature.ready = (feature.roundsToActivate === 1);
-          feature.new = true;
+          newFeature.round = this.get('round');
+          newFeature.roundsToActivate = newFeature.roundsToActivate || 1;
+          newFeature._roundsToActivate = newFeature.roundsToActivate;
+
+          newFeature.ready = (newFeature.roundsToActivate === 1);
+          newFeature.new = true;
           
-          if(this.company.accountBalance < feature.cost) {
+          if(this.company.accountBalance < newFeature.cost) {
             throw new Error('Insufficient Funds');
           }
 
-          this.set('company.accountBalance', this.company.accountBalance - feature.cost);
-          this.push('features', feature);
+          this.set('company.accountBalance', this.company.accountBalance - newFeature.cost);
+          this.push('features', newFeature);
           this._onUpdateInstanceFeatures();
 
         },
@@ -235,7 +247,13 @@
         },
 
         hasCompanySufficientFunds: function() {
-          return (this.company && this.company.accountBalance && (this.company.accountBalance >= this.selectedFeature.cost));
+          console.log(this.selectedFeature);
+          return (
+            this.company &&
+            this.company.accountBalance &&
+            this.selectedFeature &&
+            this.selectedFeature.cost &&
+            (this.company.accountBalance >= this.selectedFeature.cost));
         },
 
         _getCurrentFeatures: function() {
@@ -314,6 +332,8 @@
               possibleFeature.ready = false;
               possibleFeature.new = false;
 
+              possibleFeature.cost = possibleFeature.cost || 0;
+
               // default rounds to activate is 1
               if(!possibleFeature.roundsToActivate) {
                 possibleFeature.roundsToActivate = 1;
@@ -321,6 +341,7 @@
 
               if(this.features) {
                 this.features
+                  // features that are in development or ready
                   .filter((feature) => {
                     return (feature.name === possibleFeature.name);
                   })
@@ -329,7 +350,27 @@
                     possibleFeature.percentDone = 100 - Math.round(100 / feature._roundsToActivate * (feature.roundsToActivate - 1));
                     possibleFeature.ready = feature.ready;
                     possibleFeature.new = feature.new;
+                    possibleFeature.added = true;
                   });
+              }
+
+              return possibleFeature;
+
+            })
+
+            // errors that influence the ability to pay the feature
+            .map((possibleFeature) => {
+
+              possibleFeature.addButtonDisabledReason = null;
+
+              if(!this._hasSufficientFunds(possibleFeature.cost)) {
+                possibleFeature.addButtonDisabledReason = 'Insufficient funds.';
+                return possibleFeature;
+              }
+
+              if(this._isAlreadyAdded(possibleFeature.name)) {
+                possibleFeature.addButtonDisabledReason = 'Implementing ...';
+                return possibleFeature;
               }
 
               return possibleFeature;
@@ -343,6 +384,22 @@
 
             return filteredFeatures;
 
+        },
+
+        _hasSufficientFunds: function(cost) {
+
+          var accountBalance = (this.company && this.company.accountBalance) ? this.company.accountBalance : 0;
+          return (accountBalance - cost) >= 0;
+
+        },
+
+        _isAlreadyAdded: function(name) {
+          for(var i=0, n=this.features.length; i<n; i++) {
+            if(this.features[i].name === name) {
+              return true;
+            }
+          }
+          return false;
         },
 
         _clone: function(obj) {
