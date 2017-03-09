@@ -158,7 +158,10 @@
       },
 
       observers: [
-        '_onUpdateDeviceFeatures(device.features.*)'
+        '_onUpdateDeviceFeatures(device.features.*)',
+        '_onUpdateDeviceFeatures(device.security.*)',
+        '_onUpdateDeviceFeatures(company.infrastructure.*)',
+        '_onUpdateDeviceFeatures(company.security.*)'
       ],
  
       listeners: {
@@ -184,6 +187,18 @@
       },
 
       _onUpdateDeviceFeatures: function() {
+        this.updateTotalRevenue();
+      },
+
+      _onUpdateDeviceSecurity: function() {
+        this.updateTotalRevenue();
+      },
+
+      _onUpdateCompanyInfrastructure: function() {
+        this.updateTotalRevenue();
+      },
+
+      _onUpdateCompanySecurity: function() {
         this.updateTotalRevenue();
       },
 
@@ -284,24 +299,53 @@
       },
 
       updateTotalRevenue: function() {
+
         var totalRevenue = 0;
-        if(this.device && this.device.features && this.device.features.length) {
 
-          var activeFeatures = this.device.features
-            //.filter((feature) => (this.round >= (feature.round + feature.roundsToActivate)));
-            .filter((feature) => feature.ready)
-
-          if(activeFeatures.length > 0) {
-            totalRevenue = activeFeatures
-              .map((feature) => feature.revenue || 0)
-              .reduce((curr, next) => next + curr);
-          }          
-
+        var items = [];
+        if(this.device) {
+          if(this.device.features && this.device.features.length) {
+            items = items.concat(this.device.features);
+          }
+          if(this.device.security && this.device.security.length) {
+            items = items.concat(this.device.security);
+          }
         }
+        if(this.company) {
+          if(this.company.infrastructure && this.company.infrastructure.length) {
+            items = items.concat(this.company.infrastructure);
+          }
+          if(this.company.security && this.company.security.length) {
+            items = items.concat(this.company.security);
+          }
+        }
+
+        var activeFeatures = items
+          .filter((feature) => feature.ready);
+
+        if(activeFeatures.length > 0) {
+          totalRevenue = activeFeatures
+            .map((feature) => {
+
+              var revenue, recurring;
+              revenue = (feature.revenue != undefined) ? feature.revenue : 0;
+              recurring = (feature.recurring != undefined) ? feature.recurring : 0;
+
+              return revenue - recurring;
+
+            })
+            .reduce((curr, next) => next + curr);
+        }          
 
         if(totalRevenue !== this.totalRevenue) {
           this.set('totalRevenue', totalRevenue);
+
+          // Game Exit State: out of funds
+          if(totalRevenue < 0) {
+            this.set('gameover', true);
+          }
         }
+
       }
 
     });
