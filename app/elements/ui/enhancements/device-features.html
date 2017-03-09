@@ -144,7 +144,8 @@
           '_onUpdateInstanceFeatures(features)',
           '_onUpdatePossibleFeatures(possibleFeatures)',
           '_onUpdateSelectedTab(selectedTab)',
-          '_onUpdateAvailableFeatures(availableFeatures)'
+          '_onUpdateAvailableFeatures(availableFeatures)',
+          '_onUpdateCompanyFunds(company.accountBalance)'
         ],
 
         _onUpdateSelectedTab: function() {
@@ -163,6 +164,10 @@
             this.set('selectedFeature', null);
           }
 
+        },
+
+        _onUpdateCompanyFunds: function() {
+          this._updateAvailableFeatures();
         },
 
         _onUpdatePossibleFeatures: function() {
@@ -394,12 +399,19 @@
         },
 
         _isAlreadyAdded: function(name) {
+          
+          if(!this.features || !this.features.length) {
+            return false;
+          }
+
           for(var i=0, n=this.features.length; i<n; i++) {
             if(this.features[i].name === name) {
               return true;
             }
           }
+
           return false;
+
         },
 
         _clone: function(obj) {
