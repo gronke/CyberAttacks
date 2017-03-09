@@ -180,7 +180,7 @@
         this.set('company.accountBalance', this.company.accountBalance + this.totalRevenue); 
 
         // Phase 2: Events
-        this.triggerEvents();
+        this.runEvents();
 
         // Phase 3: Buy
 
@@ -203,8 +203,35 @@
         this.updateTotalRevenue();
       },
 
-      triggerEvents: function() {
+      runEvents: function() {
+        this._runEvent(this.$.events.data[0].effect);
         //return this.$.events.fire();
+      },
+
+      _runEvent: function(eventFunction) {
+
+        var promise, error;
+
+        try {
+          promise = eventFunction.apply(this.$.events);
+        } catch(e) {
+          error = e;
+        }
+
+        if(promise instanceof Promise) {
+          return promise;
+        } else {
+          return new Promise((resolve, reject) => {
+            if(error) {
+              reject(e);
+            } else {
+              resolve();
+            }
+         });
+        }
+
+        
+
       },
 
       bumpCounters: function() {
