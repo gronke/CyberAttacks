@@ -302,25 +302,7 @@
 
         var totalRevenue = 0;
 
-        var items = [];
-        if(this.device) {
-          if(this.device.features && this.device.features.length) {
-            items = items.concat(this.device.features);
-          }
-          if(this.device.security && this.device.security.length) {
-            items = items.concat(this.device.security);
-          }
-        }
-        if(this.company) {
-          if(this.company.infrastructure && this.company.infrastructure.length) {
-            items = items.concat(this.company.infrastructure);
-          }
-          if(this.company.security && this.company.security.length) {
-            items = items.concat(this.company.security);
-          }
-        }
-
-        var activeFeatures = items
+        var activeFeatures = this._getConcatenatedFeatures()
           .filter((feature) => feature.ready);
 
         if(activeFeatures.length > 0) {
@@ -345,6 +327,32 @@
             this.set('gameover', true);
           }
         }
+
+      },
+
+      _getConcatenatedFeatures() {
+
+        var items = [];
+
+        if(this.device) {
+          if(this.device.features && this.device.features.length) {
+            items = items.concat(this.device.features);
+          }
+          if(this.device.security && this.device.security.length) {
+            items = items.concat(this.device.security);
+          }
+        }
+
+        if(this.company) {
+          if(this.company.infrastructure && this.company.infrastructure.length) {
+            items = items.concat(this.company.infrastructure);
+          }
+          if(this.company.security && this.company.security.length) {
+            items = items.concat(this.company.security);
+          }
+        }
+
+        return items;
 
       }
 
