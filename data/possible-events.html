@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  
+  <link rel="stylesheet" type="text/css" href="../../bower_components/paper-dialog/paper-dialog.html">
 </head>
 <body>
   <dom-module id="possible-events">
@@ -10,40 +10,38 @@
         
         is: 'possible-events',
 
-        properties: [
+        properties: {
 
-          {
-            name: 'device',
+          device: {
             type: Object,
             notify: true
           },
 
-          {
-            name: 'company',
+          company: {
             type: Object,
             notify: true
           },
 
-          {
-            name: 'data',
+          data: {
             type: Array,
+            notify: true,
             value: [
+
               {
                 name: 'DDoS Attack on Domain Name Server',
                 description: 'A botnet of infected IoT devices attacks your company\'s DNS servers.',
                 effect: function() {
-
-                  if(this.hasCompanyInfrastructure('Online Shop')) {
+                  if(this.hasCompanyInfrastructure('Online-Shop')) {
                     console.error('YOU ARE AFFECTED');
                   } else {
                     console.info('EVENT DOES NOT APPLY TO YOUR COMPANY');
                   }
-
                 }
               }
+
             ]
-          },
-        ],
+          }
+        },
 
         hasDeviceFeature: function(queryString) {
 
@@ -51,7 +49,7 @@
             return false;
           }
 
-          return this._has(this.device.features);
+          return this._has(this.device.features, queryString);
 
         },
 
@@ -61,7 +59,7 @@
             return false;
           }
 
-          return this._has(this.device.security);
+          return this._has(this.device.security, queryString);
 
         },
 
@@ -71,7 +69,7 @@
             return false;
           }
 
-          return this._has(this.company.infrastructure);
+          return this._has(this.company.infrastructure, queryString);
 
         },
 
@@ -81,7 +79,7 @@
             return false;
           }
 
-          return this._has(this.company.security);
+          return this._has(this.company.security, queryString);
 
         },
 
@@ -91,11 +89,7 @@
             return false;
           }
 
-          if(typeof(queryString) !== 'string') {
-            throw new Error('queryString is not a String');
-          }
-
-          return items.filter((item) => (item.name === queryString)) > 0;
+          return items.filter((item) => (item.name === queryString)).length > 0;
 
         }
 

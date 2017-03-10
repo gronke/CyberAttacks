@@ -20,7 +20,7 @@
           Cash Balance:
           <span>
             <b>$<span>[[company.accountBalance]]</span></b>
-            <small>+$<span>[[totalRevenue]]</span></small>
+            <small><span>[[getTotalRevenueSign(totalRevenue)]]</span>$<span>[[getTotalRevenueAbsolute(totalRevenue)]]</span></small>
           </span>
         </div>
         <div class="col-xs-3">Round: <b>[[round]]</b></div>
@@ -51,12 +51,31 @@
 
           round: {
             type: Number
+          },
+
+          totalRevenue: {
+            type: Number
           }
 
         },
 
         onClickNextRoundButton: function() {
           this.fire('nextround');
+        },
+
+        getTotalRevenueSign: function() {
+          return (this._getTotalRevenue() >= 0) ? '+' : '-';
+        },
+
+        getTotalRevenueAbsolute: function() {
+          return Math.abs(this._getTotalRevenue())
+        },
+
+        _getTotalRevenue: function() {
+          if(this.totalRevenue === undefined) {
+            return 0;
+          }
+          return this.totalRevenue;
         }
 
       });
