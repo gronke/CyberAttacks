@@ -180,11 +180,17 @@
         this.set('company.accountBalance', this.company.accountBalance + this.totalRevenue); 
 
         // Phase 2: Events
-        this.triggerEvents();
-
-        // Phase 3: Buy
+        this._triggerRandomEvent();
 
 
+      },
+
+      _triggerRandomEvent: function() {
+        var likelihood = 1 / 3;
+
+        if(Math.floor(Math.random() / likelihood) === 0) {
+          return this.$.events.triggerRandomEvent(); // promise
+        }
       },
 
       _onUpdateDeviceFeatures: function() {
@@ -201,10 +207,6 @@
 
       _onUpdateCompanySecurity: function() {
         this.updateTotalRevenue();
-      },
-
-      triggerEvents: function() {
-        //return this.$.events.fire();
       },
 
       bumpCounters: function() {

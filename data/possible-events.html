@@ -1,10 +1,33 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="stylesheet" type="text/css" href="../../bower_components/paper-dialog/paper-dialog.html">
+  <link rel="import" href="../../bower_components/paper-dialog/paper-dialog.html">
 </head>
 <body>
   <dom-module id="possible-events">
+    <template>
+      <div>
+        <paper-dialog opened="[[dialog.isOpen]]" id="event-dialog" modal>
+          <h2>[[dialog.title]]</h2>
+          <p>[[dialog.description]]</p>
+          <div>
+            <template is="dom-if" if="[[!isArray(dialog.message)]]">
+              <p>[[dialog.message]]</p>
+            </template>
+            <template is="dom-if" if="[[isArray(dialog.message)]]">
+              <template is="dom-repeat" items="[[dialog.message]]">
+                <p>[[item]]</p>
+              </template>
+            </template>
+          </div>
+          <div class="buttons">
+            <template is="dom-repeat" items="[[dialog.options]]">
+              <paper-button autofocus$="[[item.autofocus]]" on-click="onClickDialogButton">[[item.label]]</paper-button>
+            </template>
+          </div>
+        </paper-dialog>
+      </div>
+    </template>
     <script>
       Polymer({
         
@@ -30,17 +53,108 @@
               {
                 name: 'DDoS Attack on Domain Name Server',
                 description: 'A botnet of infected IoT devices attacks your company\'s DNS servers.',
-                effect: function() {
+                effect: function(event) {
                   if(this.hasCompanyInfrastructure('Online-Shop')) {
-                    console.error('YOU ARE AFFECTED');
+                    return this.showDialog(event.name, [
+                      'The DDoS attack successfully took down your Online-Shop.',
+                      'This round there is no income from online sales.'
+                    ], [{
+                      label: 'Acknowledge',
+                      action: () => this.closeDialog(),
+                      autofocus: true
+                    }]);
                   } else {
-                    console.info('EVENT DOES NOT APPLY TO YOUR COMPANY');
+                    return this.showDialog(event.name, [
+                      'Luckily there was no subsystem affected by the downtime.',
+                      'Business continues as usual.'
+                    ], [{
+                      label: 'Dismiss',
+                      action: () => this.closeDialog(),
+                      autofocus: true
+                    }]);
                   }
+                }
+              }, {
+                name: 'Teamwork Failure',
+                description: 'An employee at your company was misbehaving towards a colleague.',
+                effect: function(event) {
+
+                  var message;
+
+                  if(this.hasCompanyInfrastructure('Code of Conduct')) {
+
+                    if(this.hasCompanyInfrastructure('Equality Officer')) {
+                      message = [
+                        'Thanks to the immediate engagement of your Equality Officer the situation could be resolved upfront and the employee recieved a clear warning.',
+                        'Both employees remain in your company.'
+                      ]
+                    } else {
+                      message = [
+                        'Due to your Code of Conduct this behavior is clearly against the company ethics, which makes the decision easy for the management to quit the work relationship with the misbehaving employee.',
+                        'Hiring a replacement was not cheap, but with an investment of $10.000 your business remains stable.'
+                      ]
+                    }
+
+                  } else {
+                    message = [
+                      'Due to previous good performance of the employee the team lead decided to give a second chance and ignore the situation.',
+                      'As consequence the offended colleague leaves the company and takes all knowledge about the <ToDo> feature'
+                    ];
+                  }
+
+                  return this.showDialog(event.name, message, [{
+                    label: 'Close',
+                    action: () => this.closeDialog(),
+                    autofocus: true
+                  }]);
+
                 }
               }
 
             ]
+          },
+
+          dialog: {
+            type: Object,
+            value: {
+              isOpen: false,
+              title: '',
+              message: '',
+              options: []
+            }
           }
+
+        },
+
+        isArray: function(x) {
+          return (x instanceof Array);
+        },
+
+        onClickDialogButton(e) {
+          if(e.model.item.action instanceof Function) {
+            e.model.item.action.call(this);
+          }
+        },
+
+        showDialog: function(title, message, options) {
+
+          options = options || [{
+            label: 'Dismiss',
+            action: () => this.closeDialog(),
+            autofocus: true
+          }];
+
+          this.set('dialog', {
+            isOpen: true,
+            title: title,
+            message: message,
+            options: options
+          });
+
+        },
+
+        closeDialog: function() {
+          this.set('dialog.isOpen', false);
         },
 
         hasDeviceFeature: function(queryString) {
@@ -80,6 +194,38 @@
           }
 
           return this._has(this.company.security, queryString);
+
+        },
+
+        triggerRandomEvent: function() {
+          if(!this.data || !this.data.length) {
+            return;
+          }
+          var randomEvent = Math.floor(Math.random() * this.data.length);
+          return this._runEvent(this.data[randomEvent]);
+        },
+
+        _runEvent: function(event) {
+
+          var promise, error;
+
+          try {
+            promise = event.effect.call(this, event);
+          } catch(e) {
+            error = e;
+          }
+
+          if(promise instanceof Promise) {
+            return promise;
+          } else {
+            return new Promise((resolve, reject) => {
+              if(error) {
+                reject(error);
+              } else {
+                resolve();
+              }
+           });
+          }
 
         },
 
