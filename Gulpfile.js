@@ -112,6 +112,7 @@ gulp.task('copy:bower', function () {
       'iron-meta/iron-meta.html',
       'paper-button/paper-button.html',
       'paper-riple/paper-riple.html',
+      'paper-dialog/paper-dialog.html',
       'paper-behaviours/*.html',
       'paper-progress/*.html',
       'paper-a11y-keys-behavior/*.html',
