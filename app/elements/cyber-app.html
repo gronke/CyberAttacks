@@ -324,20 +324,51 @@
         }
 
       },
+
+      _applyRevenueEffectsToFeature: function(feature) {
+
+        this._getRevenueEffects()
+          .forEach((effect) => {
+            feature = this._applyRevenueEffectToFeature(feature, effect);
           });
-        return out;
+
+        return feature;
+
+      },
+
+      _applyRevenueEffectToFeature: function(feature, effect) {
+        return effect.action.call(this, feature, effect);
+      },
+
+      _getReadyFeatures: function() {
+        return this._getConcatenatedFeatures()
+          .filter((feature) => feature.ready);
+      },
+
+      _getRevenueEffects: function() {
+        // grep all features for effects/impact on others
+        return this._getReadyFeatures() // features as effect origins
+          .filter((feature) => !!feature.effect)
+          .map((feature) => {
+            return {
+              action: feature.effect,
+              origin: feature
+            }; 
+          });
       },
 
       updateTotalRevenue: function() {
 
         var totalRevenue = 0;
 
-        var activeFeatures = this._getConcatenatedFeatures()
-          .filter((feature) => feature.ready);
+        var activeFeatures = this._getReadyFeatures();
 
         if(activeFeatures.length > 0) {
           totalRevenue = activeFeatures
+            .map((feature) => this._clone(feature))
             .map((feature) => {
+
+              feature = this._applyRevenueEffectsToFeature(feature);
 
               var revenue, recurring;
               revenue = (feature.revenue != undefined) ? feature.revenue : 0;
@@ -347,15 +378,17 @@
 
             })
             .reduce((curr, next) => next + curr);
-        }          
+        }
 
         if(totalRevenue !== this.totalRevenue) {
+
           this.set('totalRevenue', totalRevenue);
 
           // Game Exit State: out of funds
           if(totalRevenue < 0) {
             this.set('gameover', true);
           }
+
         }
 
       },
@@ -365,21 +398,27 @@
         var items = [];
 
         if(this.device) {
+
           if(this.device.features && this.device.features.length) {
             items = items.concat(this.device.features);
           }
+
           if(this.device.security && this.device.security.length) {
             items = items.concat(this.device.security);
           }
+
         }
 
         if(this.company) {
+
           if(this.company.infrastructure && this.company.infrastructure.length) {
             items = items.concat(this.company.infrastructure);
           }
+
           if(this.company.security && this.company.security.length) {
             items = items.concat(this.company.security);
           }
+
         }
 
         return items;
