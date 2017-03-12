@@ -55,7 +55,7 @@ gulp.task('watch', function () {
     path.join(config.app, '/*.html'),
     path.join(config.app, '/elements/*.html'),
     path.join(config.app, '/elements/**/*.html'),
-    path.join(config.app, '/images/**.{svg,png,jpg}')
+    path.join(config.app, '/images/**.{svg,png,jpg,ico}')
   ], ['html']);
 
   gulp.watch([

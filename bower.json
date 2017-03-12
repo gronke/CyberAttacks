@@ -34,6 +34,7 @@
     "paper-tabs": "PolymerElements/paper-tabs#^1.8.0",
     "paper-vert-tabs": "Evanfeenstra/paper-vert-tabs",
     "paper-progress": "PolymerElements/paper-progress#^1.0.11",
-    "paper-dialog": "PolymerElements/paper-dialog#^1.1.0"
+    "paper-dialog": "PolymerElements/paper-dialog#^1.1.0",
+    "favicon-image": "HTMLElement/favicon-image"
   }
 }
