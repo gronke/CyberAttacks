@@ -22,7 +22,7 @@ gulp.task('connect', function() {
     root: [config.tmp, config.app],
     port: process.env.CONNECT_PORT || 9000,
     livereload: true,
-    verbose: true
+    debug: false
   });
 });
 
