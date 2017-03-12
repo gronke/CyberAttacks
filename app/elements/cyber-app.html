@@ -293,14 +293,37 @@
       },
 
       _clone: function(obj) {
-        var out = {};
-        Object.keys(obj)
-          .forEach((key) => {
-            if(obj[key] instanceof Object) {
-              out[key] = this._clone(obj[key]);
-            } else {
-              out[key] = obj[key];
+
+        switch(typeof(obj)) {
+
+          case 'string':
+            return '' + obj;
+
+          case 'object':
+
+            if(obj instanceof Array) {
+              return obj.slice(0);
             }
+
+            var out = {};
+            Object.keys(obj)
+              .forEach((key) => {
+                if(obj[key] instanceof Object) {
+                  out[key] = this._clone(obj[key]);
+                } else {
+                  out[key] = obj[key];
+                }
+              });
+
+            return out;
+
+          // function, number, etc
+          default:
+            return obj;
+
+        }
+
+      },
           });
         return out;
       },
